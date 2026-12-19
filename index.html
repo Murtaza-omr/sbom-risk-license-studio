@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو مخاطر SBOM والتراخيص | SBOM Risk &amp; License Studio — المبرمج مرتضى</title>
+<meta name="description" content="Real SBOM analysis in your browser: CycloneDX and SPDX parsing, live OSV.dev vulnerability checks by purl, SPDX license classification, dependency and quality analysis, transparent health score and remediation plan. By Programmer Mortada.">
+<style>
+:root{--bg:#050a16;--bg2:#0a1428;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(148,197,255,.18);--txt:#eef4ff;--mut:#9db4d4;--acc:#22d3ee;--acc2:#a78bfa;--grn:#34d399;--amb:#fbbf24;--red:#fb7185;--org:#fb923c;--radius:18px;--shadow:0 18px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 600px at 85% -10%,rgba(34,211,238,.18),transparent 60%),radial-gradient(900px 550px at 5% 0%,rgba(167,139,250,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt);min-height:100vh}
+a{color:var(--acc)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 90px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:22px 4px 8px}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.logo{width:58px;height:58px;flex:0 0 auto;border-radius:16px;background:linear-gradient(145deg,rgba(34,211,238,.25),rgba(167,139,250,.25));border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow)}
+.logo svg{width:36px;height:36px}
+.logo .shield{transform-origin:50% 55%;animation:shieldPulse 3.2s ease-in-out infinite}
+.logo .scan{animation:scanY 2.6s ease-in-out infinite}
+@keyframes shieldPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes scanY{0%,100%{transform:translateY(-3px);opacity:.35}50%{transform:translateY(4px);opacity:1}}
+h1{font-size:clamp(1.35rem,4vw,2.1rem);margin:0;line-height:1.25}
+.sub{color:var(--mut);margin:4px 0 0;font-size:.95rem;max-width:760px}
+.credit{font-weight:700;color:var(--acc)}
+.topbtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,#0e7490,#6d28d9);border:0;color:#fff;padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700;box-shadow:0 8px 24px rgba(34,211,238,.25);transition:transform .18s,filter .18s;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--txt);box-shadow:none}
+.btn.small{padding:8px 13px;font-size:.88rem;border-radius:10px;min-height:44px}
+.btn{min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:99;background:#0e7490;color:#fff;padding:10px 16px;border-radius:10px;transition:top .2s}.skip:focus{top:12px}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.btn:hover svg{animation:wiggle .5s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}65%{transform:rotate(8deg)}}
+.panel{background:rgba(13,25,48,.88);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:var(--shadow);animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel h2{margin:0 0 6px;font-size:1.15rem;display:flex;gap:10px;align-items:center}
+.panel h2 svg{width:22px;height:22px;color:var(--acc)}
+.hint{color:var(--mut);font-size:.9rem;margin:0 0 12px;line-height:1.7}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:linear-gradient(160deg,var(--card2),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:16px;padding:15px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.5)}
+.kpi::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--kc,var(--acc))}
+.kpi .ic{width:30px;height:30px;color:var(--kc,var(--acc));margin-bottom:6px}
+.kpi:hover .ic{animation:wiggle .5s ease}
+.kpi .v{font-size:1.75rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--mut);font-size:.83rem;margin-top:3px;line-height:1.5}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chartbox h3,.mini h3{margin:0 0 10px;font-size:.98rem}
+.bars{display:flex;flex-direction:column;gap:9px;min-height:60px}
+.bar-row{display:grid;grid-template-columns:minmax(74px,34%) 1fr 34px;gap:9px;align-items:center;font-size:.85rem}
+.bar-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.track{height:14px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.bar-row .n{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.donutwrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donut{width:132px;height:132px;flex:0 0 auto}
+.donut circle{transition:stroke-dasharray .8s ease,stroke-dashoffset .8s ease}
+.legend{font-size:.86rem;display:flex;flex-direction:column;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-inline-end:7px}
+.empty{color:var(--mut);font-size:.9rem;border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;line-height:1.7}
+textarea,input[type=text],input[type=search],select{width:100%;background:rgba(2,8,20,.55);border:1px solid rgba(148,197,255,.45);min-height:44px;border-radius:12px;padding:11px 13px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea:focus,input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+textarea{resize:vertical;line-height:1.6}
+textarea.code{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;min-height:170px}
+label.fl{display:block;font-size:.88rem;color:var(--mut);margin:0 0 7px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}.grow{flex:1 1 200px!important}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:.92rem}
+.chk input{width:18px;height:18px;accent-color:#0891b2}
+.notice{border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.75;margin:12px 0;border:1px solid}
+.notice.privacy{background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.4)}
+.notice.err{background:rgba(251,113,133,.1);border-color:rgba(251,113,133,.45)}
+.notice.warn{background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.4)}
+.notice.ok{background:rgba(52,211,153,.09);border-color:rgba(52,211,153,.4)}
+[hidden]{display:none!important}
+.progress{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--grn),var(--acc));transition:width .4s ease}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:10px 9px;border-bottom:1px solid rgba(148,197,255,.12);text-align:start;vertical-align:top}
+th{color:var(--mut);font-size:.8rem;white-space:nowrap}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(34,211,238,.07)}tbody tr:active{background:rgba(34,211,238,.14)}tbody tr:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}tbody tr[aria-selected="true"]{background:rgba(34,211,238,.12)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;word-break:break-all;direction:ltr;text-align:left}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.76rem;font-weight:700;white-space:nowrap;border:1px solid}
+.b-crit{color:#fda4af;border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.13)}
+.b-high{color:#fdba74;border-color:rgba(251,146,60,.6);background:rgba(251,146,60,.12)}
+.b-med{color:#fcd34d;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.1)}
+.b-low{color:#7dd3fc;border-color:rgba(125,211,252,.5);background:rgba(125,211,252,.1)}
+.b-clean{color:#6ee7b7;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.1)}
+.b-unk{color:#cbd5e1;border-color:rgba(203,213,225,.4);background:rgba(203,213,225,.08)}
+.b-strong{color:#fda4af;border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.13)}
+.b-weak{color:#fcd34d;border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.1)}
+.b-perm{color:#6ee7b7;border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.1)}
+.b-unknown{color:#c4b5fd;border-color:rgba(167,139,250,.6);background:rgba(167,139,250,.12)}
+.tblwrap{overflow-x:auto;box-shadow:inset -18px 0 18px -18px rgba(34,211,238,.55)}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.list li{background:rgba(255,255,255,.04);border:1px solid rgba(148,197,255,.13);border-radius:12px;padding:11px 13px;font-size:.9rem;line-height:1.7;animation:rise .4s ease both;overflow-wrap:anywhere}
+.list .mut{color:var(--mut);font-size:.83rem}
+.deduct{display:flex;justify-content:space-between;gap:12px}
+.deduct b{color:var(--red);white-space:nowrap}
+.scorebig{font-size:2.6rem;font-weight:800;line-height:1}
+.log{max-height:210px;overflow:auto;font-size:.85rem;display:flex;flex-direction:column;gap:6px}
+.log div{background:rgba(255,255,255,.04);border-radius:9px;padding:7px 10px;line-height:1.6}
+.log time{color:var(--mut);font-variant-numeric:tabular-nums;margin-inline-end:8px}
+.detail{border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.05)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.kv div{background:rgba(255,255,255,.04);border-radius:11px;padding:10px 12px}
+.kv .k{color:var(--mut);font-size:.78rem;margin-bottom:3px}
+.kv .val{font-weight:600;word-break:break-word}
+footer.contact{margin-top:26px;text-align:center;color:var(--mut);line-height:2;font-size:.93rem}
+footer.contact a{font-weight:700;text-decoration:none}
+footer.contact a:hover{text-decoration:underline}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:20px;inset-inline-end:20px;width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 55%,#991b1b);cursor:pointer;z-index:60;box-shadow:0 14px 34px rgba(239,68,68,.45);transition:transform .2s;padding:0}
+#sabBtn:hover{transform:scale(1.08)}#sabBtn:active{transform:scale(.94)}
+#sabBtn .eye{position:absolute;top:22px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{inset-inline-start:14px}#sabBtn .eye.r{inset-inline-end:14px}
+#sabBtn .pupil{position:absolute;width:7px;height:7px;border-radius:50%;background:#111827;top:6px;left:4px;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:98px;inset-inline-end:20px;width:min(390px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 130px));z-index:61;background:rgba(10,18,36,.97);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:sabIn .3s cubic-bezier(.22,1,.36,1)}
+[dir=rtl] #sabPanel{transform-origin:bottom left}
+@keyframes sabIn{from{opacity:0;transform:scale(.8) translateY(16px)}to{opacity:1;transform:none}}
+#sabPanel .head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(167,139,250,.2));font-weight:800}
+#sabPanel .head .ball{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 60%,#991b1b);position:relative;flex:0 0 auto}
+#sabPanel .head .ball i{position:absolute;top:10px;width:6px;height:8px;background:#fff;border-radius:50%}
+#sabPanel .head .ball i:first-child{left:7px}#sabPanel .head .ball i:last-child{right:7px}
+#sabClose{margin-inline-start:auto;background:none;border:0;color:var(--txt);font-size:1.25rem;cursor:pointer;line-height:1;min-width:44px;min-height:44px}
+#sabBtn::after{content:attr(data-label);position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);background:rgba(10,18,36,.92);color:var(--txt);font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
+#sabMsgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;font-size:.9rem;line-height:1.75}
+.msg{padding:10px 13px;border-radius:14px;max-width:92%;white-space:pre-wrap;word-break:break-word;animation:rise .3s ease both}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#0e7490,#6d28d9);color:#fff}
+[dir=rtl] .msg.me{align-self:flex-start}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.08)}
+[dir=rtl] .msg.bot{align-self:flex-end}
+.msg.think{color:var(--mut)}
+.msg.think::after{content:"";animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 10px}
+.chip{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:var(--txt);border-radius:99px;padding:6px 12px;font-size:.8rem;cursor:pointer;transition:transform .15s,background .15s;min-height:40px}
+.chip:active{transform:scale(.96)}
+.chip:hover{transform:translateY(-2px);background:rgba(34,211,238,.22)}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#sabInput{flex:1}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid3,.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){textarea,input,select{font-size:16px}textarea.code{font-size:16px}}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi .v{font-size:1.4rem}.wrap{padding:12px 10px 110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><g class="shield"><path d="M24 4 40 10v13c0 10-6.8 17.4-16 21C14.8 40.4 8 33 8 23V10L24 4Z" stroke="#22d3ee" stroke-width="3" fill="rgba(34,211,238,.12)"/><path d="M16 24l6 6 11-12" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><line class="scan" x1="13" y1="24" x2="35" y2="24" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+    <div>
+      <h1 data-i18n="title"></h1>
+      <p class="sub"><span data-i18n="subtitle"></span><br><span class="credit" data-i18n="credit"></span></p>
+    </div>
+  </div>
+  <div class="topbtns">
+    <button class="btn ghost" id="langBtn" type="button"></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- Dashboard -->
+<section class="panel" aria-labelledby="dashH">
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span id="dashH" data-i18n="dashTitle"></span></h2>
+  <p class="hint" data-i18n="dashHint"></p>
+  <div id="sampleBanner" class="notice warn" hidden></div>
+  <div class="row"><button class="btn ghost small" id="dashSampleBtn" type="button" data-i18n="sample"></button></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="chartbox"><h3 data-i18n="ecoChart"></h3><div class="bars" id="ecoBars"></div></div>
+    <div class="chartbox"><h3 data-i18n="licChart"></h3><div class="bars" id="licBars"></div></div>
+    <div class="chartbox"><h3 data-i18n="sevChart"></h3><div class="donutwrap"><svg class="donut" id="sevDonut" viewBox="0 0 120 120" role="img"></svg><div class="legend" id="sevLegend"></div></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="mini"><h3 data-i18n="healthTitle"></h3><div id="healthBox"></div></div>
+    <div class="mini"><h3 data-i18n="logTitle"></h3><div class="log" id="eventLog"></div></div>
+  </div>
+</section>
+
+<!-- Input -->
+<section class="panel" aria-labelledby="inputH">
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span id="inputH" data-i18n="inputTitle"></span></h2>
+  <p class="hint" data-i18n="inputHint"></p>
+  <p class="hint" data-i18n="glossary"></p>
+  <div class="notice privacy" data-i18n="privacy"></div>
+  <div class="grid2">
+    <div>
+      <label class="fl" for="sbomText" data-i18n="sbomLabel"></label>
+      <textarea id="sbomText" class="code" spellcheck="false" placeholder='{"bomFormat":"CycloneDX", ...}'></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost small" id="uploadBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><span data-i18n="upload"></span></button>
+        <input type="file" id="fileInput" accept=".json,.cdx,.spdx,application/json" hidden tabindex="-1" aria-hidden="true">
+        <button class="btn ghost small" id="sampleBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/></svg><span data-i18n="sample"></span></button>
+        <span class="hint" id="fileInfo" style="margin:0"></span>
+      </div>
+    </div>
+    <div>
+      <label class="fl" for="purlText" data-i18n="purlLabel"></label>
+      <textarea id="purlText" class="code" spellcheck="false" placeholder="pkg:npm/lodash@4.17.20&#10;pkg:pypi/requests@2.19.0"></textarea>
+      <p class="hint" style="margin-top:10px" data-i18n="purlHint"></p>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="analyzeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="analyze"></span></button>
+    <button class="btn ghost" id="scanBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="rescan"></span></button>
+    <label class="chk"><input type="checkbox" id="autoScan" checked><span data-i18n="autoScan"></span></label>
+    <button class="btn ghost small" id="clearBtn" type="button" data-i18n="clear"></button>
+  </div>
+  <div class="progress" id="progressWrap" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar"></div></div>
+  <div id="statusBox" aria-live="polite"></div>
+</section>
+
+<!-- Components -->
+<section class="panel" aria-labelledby="compH">
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="compH" data-i18n="compTitle"></span></h2>
+  <p class="hint" data-i18n="rowHint"></p>
+  <div class="row">
+    <div class="grow"><label class="sr-only" for="searchInput" data-i18n="searchLabel"></label><input type="search" id="searchInput"></div>
+    <div><label class="sr-only" for="filterSel" data-i18n="filterLabel"></label><select id="filterSel" style="width:auto"></select></div>
+    <div><label class="sr-only" for="sortSel" data-i18n="sortLabel"></label><select id="sortSel" style="width:auto"></select></div>
+  </div>
+  <p class="hint" id="tableCount" aria-live="polite" style="margin-top:10px"></p>
+  <div class="tblwrap" style="margin-top:12px"><table><caption class="sr-only" data-i18n="compTitle"></caption>
+    <thead><tr id="compHead"></tr></thead><tbody id="compBody"></tbody>
+  </table></div>
+  <div id="compEmpty" class="empty" style="margin-top:12px"></div>
+  <div id="detailBox" style="margin-top:14px"></div>
+  <div class="row" style="margin-top:16px">
+    <div><label class="sr-only" for="expScope" data-i18n="expScopeLabel"></label><select id="expScope" style="width:auto"></select></div>
+    <button class="btn ghost small" id="expCsv" type="button">CSV</button>
+    <button class="btn ghost small" id="expJson" type="button">JSON</button>
+    <button class="btn ghost small" id="expMd" type="button" data-i18n="expMd"></button>
+    <button class="btn ghost small" id="copyMd" type="button" data-i18n="copyMd"></button>
+  </div>
+  <div id="exportStatus" aria-live="polite"></div>
+</section>
+
+<!-- Analysis panels -->
+<section class="panel mini" aria-labelledby="remedH"><h2 id="remedH" data-i18n="remedTitle"></h2><p class="hint" data-i18n="remedHint"></p><div id="remedBox"></div></section>
+<div class="grid2">
+  <section class="panel mini" style="margin:0" aria-labelledby="qualityH"><h2 id="qualityH" data-i18n="qualityTitle"></h2><p class="hint" data-i18n="qualityHint"></p><div id="qualityBox"></div></section>
+  <section class="panel mini" style="margin:0" aria-labelledby="depH"><h2 id="depH" data-i18n="depTitle"></h2><p class="hint" data-i18n="depHint"></p><div id="depBox"></div></section>
+</div>
+<section class="panel mini" aria-labelledby="embeddedH"><h2 id="embeddedH" data-i18n="embeddedTitle"></h2><p class="hint" data-i18n="embeddedHint"></p><div id="embeddedBox"></div></section>
+<section class="panel mini" aria-labelledby="historyH"><h2 id="historyH" data-i18n="historyTitle"></h2><p class="hint" data-i18n="historyHint"></p><div id="historyBox"></div>
+<div class="row" style="margin-top:12px"><button class="btn ghost small" id="clearHistory" type="button" data-i18n="clearHistory"></button></div></section>
+
+<footer class="contact">
+  <div><strong data-i18n="credit"></strong></div>
+  <div><span data-i18n="contact"></span>:
+    <a href="https://instagram.com/hd34" target="_blank" rel="noopener noreferrer">Instagram @hd34</a> ·
+    <a href="tel:+17633422732" dir="ltr">+17633422732</a> ·
+    <a href="tel:+447576061496" dir="ltr">+447576061496</a>
+  </div>
+</footer>
+</main>
+</div>
+
+<button id="sabBtn" type="button" aria-label="Sabouna AI" aria-expanded="false" aria-controls="sabPanel" data-label="صابونة AI">
+  <span class="eye l"><span class="pupil"></span></span>
+  <span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" hidden role="dialog" aria-modal="true" aria-labelledby="sabTitle">
+  <div class="head"><span class="ball"><i></i><i></i></span><span id="sabTitle">صابونة AI · Sabouna AI</span><button id="sabClose" type="button" aria-label="close">×</button></div>
+  <div id="sabMsgs"></div>
+  <div class="chips" id="sabChips"></div>
+  <form id="sabForm"><label class="sr-only" for="sabInput" data-i18n="sabLabel"></label><input type="text" id="sabInput" autocomplete="off"><button class="btn small" type="submit" data-i18n="send"></button></form>
+</div>
+
+<script>
+"use strict";
+/* ============ Pure core (also testable in Node) ============ */
+const LIC_MAP=(()=>{
+  const m={};
+  const add=(cat,ids)=>ids.forEach(id=>m[id.toLowerCase()]=cat);
+  add("permissive",["MIT","MIT-0","Apache-2.0","BSD-1-Clause","BSD-2-Clause","BSD-3-Clause","BSD-3-Clause-Clear","ISC","Zlib","Unlicense","CC0-1.0","0BSD","BSL-1.0","PostgreSQL","Python-2.0","PSF-2.0","BlueOak-1.0.0","X11","curl","libpng-2.0","Apache-1.1","WTFPL","MS-PL","NCSA","OFL-1.1","Unicode-DFS-2016","Artistic-2.0","CC-BY-4.0","CC-BY-3.0"]);
+  add("weak",["LGPL-2.0-only","LGPL-2.0-or-later","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","LGPL-2.0","LGPL-2.1","LGPL-3.0","MPL-1.1","MPL-2.0","MPL-2.0-no-copyleft-exception","EPL-1.0","EPL-2.0","EUPL-1.1","EUPL-1.2","CDDL-1.0","CDDL-1.1","MS-RL","CPL-1.0","Artistic-1.0","Sleepycat","LGPLLR","CC-BY-SA-4.0","CC-BY-SA-3.0"]);
+  add("strong",["GPL-1.0-only","GPL-1.0-or-later","GPL-2.0-only","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later","GPL-2.0","GPL-3.0","AGPL-1.0-only","AGPL-1.0-or-later","AGPL-3.0-only","AGPL-3.0-or-later","AGPL-3.0","SSPL-1.0","OSL-3.0"]);
+  return m;
+})();
+const LIC_RANK={permissive:0,weak:1,unknown:2,strong:3};
+const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+const str=v=>(v==null||typeof v==="object")?"":String(v);
+function classifyLicenseId(id){
+  if(!id) return "unknown";
+  const s=String(id).trim();
+  if(!s||/^(NOASSERTION|NONE|UNKNOWN|LicenseRef-)/i.test(s)) return "unknown";
+  if(LIC_MAP[s.toLowerCase()]) return LIC_MAP[s.toLowerCase()];
+  const u=s.toUpperCase();
+  if(/^AGPL([-.+]|$)/.test(u)||/^GPL([-.+]|$)/.test(u)) return "strong";
+  if(/^LGPL([-.+]|$)/.test(u)||/^MPL([-.+]|$)/.test(u)||/^EPL([-.+]|$)/.test(u)||/^CDDL([-.+]|$)/.test(u)) return "weak";
+  if(/^(APACHE|MIT|BSD|ISC|ZLIB)([-._+]|$)/.test(u)) return "permissive";
+  return "unknown";
+}
+/* SPDX expression: AND = max risk, OR = min risk (you may choose), WITH = base license.
+   Dangling operators / empty parens are malformed -> unknown (never silently permissive). */
+function classifyLicenseExpr(expr){
+  if(!expr||!String(expr).trim()) return {category:"unknown",ids:[],malformed:false};
+  const tokens=String(expr).replace(/([()])/g," $1 ").split(/\s+/).filter(Boolean);
+  const ids=[];let pos=0,malformed=false;
+  const peek=()=>tokens[pos];
+  const isOp=t=>t&&/^(AND|OR|WITH)$/i.test(t);
+  function parseOr(){let c=parseAnd();while(peek()&&peek().toUpperCase()==="OR"){pos++;if(!peek()||peek()===")"||isOp(peek())){malformed=true;break;}const r=parseAnd();c=LIC_RANK[c]<=LIC_RANK[r]?c:r;}return c;}
+  function parseAnd(){let c=parseAtom();while(peek()&&peek().toUpperCase()==="AND"){pos++;if(!peek()||peek()===")"||isOp(peek())){malformed=true;break;}const r=parseAtom();c=LIC_RANK[c]>=LIC_RANK[r]?c:r;}return c;}
+  function parseAtom(){
+    const tk=peek();
+    if(tk==="("){pos++;if(peek()===")"){pos++;malformed=true;return "unknown";}
+      const c=parseOr();if(peek()===")")pos++;else malformed=true;return c;}
+    if(!tk||tk===")"||isOp(tk)){malformed=true;if(tk===")")pos++;return "unknown";}
+    pos++;ids.push(tk);
+    const cat=classifyLicenseId(tk);
+    if(peek()&&peek().toUpperCase()==="WITH"){pos++;
+      if(peek()&&peek()!==")"&&!isOp(peek()))pos++; /* exception name: not a license id */
+      else malformed=true;}
+    return cat;
+  }
+  let cat;
+  try{cat=parseOr();}catch(e){cat="unknown";malformed=true;}
+  if(pos<tokens.length){malformed=true;
+    tokens.slice(pos).forEach(tk=>{if(!/^(AND|OR|WITH|\(|\))$/i.test(tk))ids.push(tk);});
+  }
+  if(malformed)cat="unknown";
+  return {category:cat,ids,malformed};
+}
+function safeDecode(s){try{return decodeURIComponent(s);}catch(e){return s;}}
+function validPct(s){return !/%(?![0-9A-Fa-f]{2})/.test(s);}
+function parsePurl(purl){
+  if(!purl||typeof purl!=="string") return null;
+  const s=purl.trim();
+  if(!s||/\s/.test(s)||/[\u0000-\u001f\u007f\\<>"']/.test(s)||!validPct(s)) return null;
+  const m=/^pkg:([A-Za-z][A-Za-z0-9.+-]*)\/(.+)$/.exec(s);
+  if(!m) return null;
+  let rest=m[2];
+  const hashIdx=rest.indexOf("#");
+  let subpath="";
+  if(hashIdx>=0){subpath=rest.slice(hashIdx+1);rest=rest.slice(0,hashIdx);
+    if(!subpath||subpath.split("/").some(x=>!x))return null;}
+  const qIdx=rest.indexOf("?");
+  const qualifiers={};
+  if(qIdx>=0){
+    const qs=rest.slice(qIdx+1);rest=rest.slice(0,qIdx);
+    if(!qs)return null;
+    for(const kv of qs.split("&")){
+      const i=kv.indexOf("=");
+      if(i<=0||i===kv.length-1)return null;
+      const k=safeDecode(kv.slice(0,i));
+      if(!/^[A-Za-z][A-Za-z0-9._-]*$/.test(k))return null;
+      qualifiers[k]=safeDecode(kv.slice(i+1));
+    }
+  }
+  if(!rest||rest.startsWith("/")||rest.endsWith("/"))return null;
+  let version="";
+  const at=rest.lastIndexOf("@");
+  if(at>0){version=safeDecode(rest.slice(at+1));rest=rest.slice(0,at);
+    if(!version||version.includes("/")||version.includes("?")||version.includes("#"))return null;}
+  else if(at===rest.length-1)return null;
+  const rawParts=rest.split("/");
+  if(rawParts.some(x=>!x))return null;
+  const parts=rawParts.map(safeDecode);
+  if(parts.some(x=>!x||x==="."||x===".."||/\s/.test(x)))return null;
+  const name=parts[parts.length-1];
+  if(!name||name.startsWith("@"))return null;
+  const namespace=parts.slice(0,-1).join("/");
+  return {type:m[1].toLowerCase(),namespace,name,version,qualifiers,subpath,raw:s};
+}
+function encSeg(s){
+  /* keep a leading @ for npm scopes readable; percent-encode the rest */
+  if(s.startsWith("@"))return "@"+encodeURIComponent(s.slice(1));
+  return encodeURIComponent(s);
+}
+function cleanPurl(p,versionOverride){
+  const parsed=typeof p==="string"?parsePurl(p):p;
+  if(!parsed)return "";
+  const version=versionOverride!=null?String(versionOverride):parsed.version;
+  const path=(parsed.namespace?parsed.namespace.split("/").map(encSeg).join("/")+"/":"")+encSeg(parsed.name);
+  return "pkg:"+parsed.type+"/"+path+(version?"@"+encodeURIComponent(version):"");
+}
+function purlKey(p,versionOverride){
+  const parsed=typeof p==="string"?parsePurl(p):p;
+  if(!parsed)return "";
+  const version=versionOverride!=null?String(versionOverride):parsed.version;
+  return "pkg:"+parsed.type+"/"+(parsed.namespace?parsed.namespace.toLowerCase()+"/":"")+
+    parsed.name.toLowerCase()+(version?"@"+version:"");
+}
+function normLicenses(list){
+  const exprs=(Array.isArray(list)?list:[]).map(x=>str(x).trim())
+    .filter(x=>x&&!/^(NOASSERTION|NONE)$/i.test(x));
+  if(!exprs.length) return {expr:"",category:"unknown",ids:[]};
+  let cat="permissive";const ids=[];
+  exprs.forEach(e=>{const r=classifyLicenseExpr(e);ids.push(...r.ids);if(LIC_RANK[r.category]>LIC_RANK[cat])cat=r.category;});
+  return {expr:exprs.join(" AND "),category:cat,ids};
+}
+function mkComp(o){
+  o=isObj(o)?o:{};
+  const rawPurl=str(o.purl).trim();
+  const p=rawPurl?parsePurl(rawPurl):null;
+  const lic=normLicenses(o.licenses);
+  const version=str(o.version)||(p?p.version:"");
+  const scanVersion=p?(p.version||version):"";
+  const scanPurl=p&&scanVersion?cleanPurl(p,scanVersion):"";
+  let supplier=str(o.supplier).trim();
+  if(/^(NOASSERTION|NONE)$/i.test(supplier))supplier="";
+  const hashes=(Array.isArray(o.hashes)?o.hashes:[])
+    .filter(h=>isObj(h)&&str(h.content))
+    .map(h=>({alg:str(h.alg),content:str(h.content)}));
+  return {
+    ref:str(o.ref),name:str(o.name)||(p?p.name:""),version,
+    purl:rawPurl,purlValid:rawPurl?!!p:null,scanPurl,
+    ecosystem:(str(o.ecosystem)||(p?p.type:"")).toLowerCase(),
+    namespace:p?p.namespace:"",
+    licenseExpr:lic.expr,licenseCat:lic.category,licenseIds:lic.ids,
+    hashes,supplier,type:str(o.type),scope:str(o.scope),
+    status:"unchecked",
+    statusReason:!rawPurl?"no-purl":!p?"bad-purl":!scanVersion?"no-version":"not-scanned",
+    vulns:[]
+  };
+}
+function embeddedBucket(score,word){
+  if(typeof score==="number"&&isFinite(score)){
+    const s=Math.min(10,Math.max(0,score));
+    if(s>=9)return"critical";if(s>=7)return"high";if(s>=4)return"medium";if(s>0)return"low";return"none";
+  }
+  const w=String(word||"").toLowerCase();
+  if(/crit/.test(w))return"critical";if(/high/.test(w))return"high";
+  if(/med|moderate/.test(w))return"medium";if(/low/.test(w))return"low";
+  if(/none/.test(w))return"none";
+  return"unknown";
+}
+function parseEmbedded(list,warn){
+  if(list==null)return[];
+  if(!Array.isArray(list)){warn.skipped++;return[];}
+  const out=[];
+  list.forEach(v=>{
+    if(!isObj(v)){warn.skipped++;return;}
+    let best=null;
+    (Array.isArray(v.ratings)?v.ratings:[]).forEach(r=>{
+      if(!isObj(r)){warn.skipped++;return;}
+      const vector=str(r.vector);
+      let score=null;
+      if(vector&&/^CVSS:3\.[01]\//.test(vector))score=cvss31(vector);
+      if(score==null&&typeof r.score==="number"&&isFinite(r.score))
+        score=Math.min(10,Math.max(0,r.score));
+      const bucket=embeddedBucket(score,str(r.severity));
+      const cand={score,bucket,vector,method:str(r.method),severity:str(r.severity)};
+      if(!best||SEV_ORDER[cand.bucket]>SEV_ORDER[best.bucket]||
+         (SEV_ORDER[cand.bucket]===SEV_ORDER[best.bucket]&&(cand.score||-1)>(best.score||-1)))best=cand;
+    });
+    if(!best)best={score:null,bucket:"unknown",vector:"",method:"",severity:""};
+    const affects=(Array.isArray(v.affects)?v.affects:[])
+      .map(a=>isObj(a)?str(a.ref):str(a)).filter(Boolean);
+    out.push({id:str(v.id),summary:str(v.description)||str(v.detail),
+      severity:best.severity,score:best.score,bucket:best.bucket,
+      vector:best.vector,method:best.method,affects,
+      url:isObj(v.source)?str(v.source.url):""});
+  });
+  return out;
+}
+function parseCycloneDX(doc){
+  const warn={skipped:0};
+  if(doc.components!=null&&!Array.isArray(doc.components)){
+    const e=new Error("malformed");e.code="malformed";throw e;}
+  const comps=[];
+  const meta=isObj(doc.metadata)?doc.metadata:{};
+  const rootRef=isObj(meta.component)?str(meta.component["bom-ref"]):"";
+  (doc.components||[]).forEach(c=>{
+    if(!isObj(c)){warn.skipped++;return;}
+    const lics=[];
+    (Array.isArray(c.licenses)?c.licenses:[]).forEach(l=>{
+      if(!isObj(l)){warn.skipped++;return;}
+      if(str(l.expression))lics.push(str(l.expression));
+      else if(isObj(l.license))lics.push(str(l.license.id)||str(l.license.name));
+    });
+    let hashes=[];
+    if(Array.isArray(c.hashes))hashes=c.hashes.filter(isObj)
+      .map(h=>({alg:str(h.alg),content:str(h.content)}));
+    else if(isObj(c.hashes))hashes=Object.entries(c.hashes)
+      .map(([alg,content])=>({alg,content:str(content)}));
+    const supplier=(isObj(c.supplier)?str(c.supplier.name):"")||str(c.author)||str(c.publisher);
+    comps.push(mkComp({ref:c["bom-ref"],name:(str(c.group)?str(c.group)+"/":"")+str(c.name),
+      version:c.version,purl:c.purl,licenses:lics,hashes,supplier,type:c.type,scope:c.scope}));
+  });
+  const deps=[];
+  if(doc.dependencies!=null&&!Array.isArray(doc.dependencies))warn.skipped++;
+  (Array.isArray(doc.dependencies)?doc.dependencies:[]).forEach(d=>{
+    if(!isObj(d)){warn.skipped++;return;}
+    deps.push({ref:str(d.ref),
+      dependsOn:(Array.isArray(d.dependsOn)?d.dependsOn:[]).map(str).filter(Boolean)});
+  });
+  return {format:"CycloneDX",specVersion:str(doc.specVersion).slice(0,40),
+    components:comps,deps,rootRef,embedded:parseEmbedded(doc.vulnerabilities,warn),
+    warnings:warn};
+}
+function parseSPDX(doc){
+  const warn={skipped:0};
+  if(doc.packages!=null&&!Array.isArray(doc.packages)){
+    const e=new Error("malformed");e.code="malformed";throw e;}
+  const comps=[];
+  (doc.packages||[]).forEach(pk=>{
+    if(!isObj(pk)){warn.skipped++;return;}
+    let purl="";
+    (Array.isArray(pk.externalRefs)?pk.externalRefs:[]).forEach(r=>{
+      if(isObj(r)&&str(r.referenceType).toLowerCase()==="purl")purl=str(r.referenceLocator);});
+    const usable=x=>{const s=str(x).trim();
+      return s&&!/^(NOASSERTION|NONE)$/i.test(s)?s:"";};
+    const lics=[];
+    const concluded=usable(pk.licenseConcluded),declared=usable(pk.licenseDeclared);
+    if(concluded)lics.push(concluded);
+    else if(declared)lics.push(declared);
+    else if(Array.isArray(pk.licenseInfoFromFiles))
+      pk.licenseInfoFromFiles.map(usable).filter(Boolean).forEach(x=>lics.push(x));
+    const hashes=(Array.isArray(pk.checksums)?pk.checksums:[]).filter(isObj)
+      .map(h=>({alg:str(h.algorithm),content:str(h.checksumValue)}));
+    const supplier=str(pk.supplier).replace(/^(Organization|Person):\s*/i,"");
+    comps.push(mkComp({ref:pk.SPDXID,name:pk.name,version:pk.versionInfo,purl,
+      licenses:lics,hashes,supplier,type:pk.primaryPackagePurpose,scope:""}));
+  });
+  const deps=[];const depMap=new Map();
+  (Array.isArray(doc.relationships)?doc.relationships:[]).forEach(r=>{
+    if(!isObj(r)){warn.skipped++;return;}
+    const rt=str(r.relationshipType);
+    if(rt==="DEPENDS_ON"||rt==="RUNTIME_DEPENDENCY_OF"||rt==="DEPENDENCY_OF"){
+      let from,to;
+      if(rt==="DEPENDS_ON"){from=str(r.spdxElementId);to=str(r.relatedSpdxElement);}
+      else{from=str(r.relatedSpdxElement);to=str(r.spdxElementId);}
+      if(!from||!to)return;
+      if(!depMap.has(from)){const d={ref:from,dependsOn:[]};depMap.set(from,d);deps.push(d);}
+      depMap.get(from).dependsOn.push(to);
+    }
+  });
+  let rootRef="";
+  if(Array.isArray(doc.documentDescribes))rootRef=str(doc.documentDescribes[0]);
+  else if(typeof doc.documentDescribes==="string")rootRef=doc.documentDescribes;
+  return {format:"SPDX",specVersion:str(doc.spdxVersion).slice(0,40),
+    components:comps,deps,rootRef,embedded:[],warnings:warn};
+}
+function parseManualPurls(text){
+  const comps=[];const bad=[];
+  String(text||"").split(/\r?\n/).forEach(line=>{
+    const s=line.trim();if(!s||s.startsWith("#"))return;
+    const p=parsePurl(s);
+    if(!p){bad.push(s);comps.push(mkComp({name:s,purl:s}));}
+    else comps.push(mkComp({name:(p.namespace?p.namespace+"/":"")+p.name,
+      version:p.version,purl:s,type:"library"}));
+  });
+  return {format:"purl-list",specVersion:"",components:comps,deps:[],rootRef:"",
+    embedded:[],badLines:bad,warnings:{skipped:0}};
+}
+function detectAndParse(text){
+  const cleaned=String(text||"").replace(/^\uFEFF/,"").trim();
+  let doc;
+  try{doc=JSON.parse(cleaned);}catch(e){
+    const err=new Error("invalid-json");err.code="invalid-json";throw err;}
+  if(!isObj(doc)){const err=new Error("unsupported");err.code="unsupported";throw err;}
+  if(doc.bomFormat==="CycloneDX")return parseCycloneDX(doc);
+  const sv=str(doc.spdxVersion);
+  if(/^SPDX-3/i.test(sv)||doc.type==="SpdxDocument"&&sv&&!/^SPDX-2/i.test(sv)){
+    const err=new Error("spdx3");err.code="spdx3";throw err;}
+  if(sv||doc.SPDXID||Array.isArray(doc.packages))return parseSPDX(doc);
+  const err=new Error("unsupported");err.code="unsupported";throw err;
+}
+/* CVSS v3.0/3.1 base score from a full prefixed vector; duplicates/extras rejected */
+function cvss31(vector){
+  if(!vector)return null;
+  const parts=String(vector).trim().split("/");
+  if(!/^CVSS:3\.[01]$/.test(parts[0]||""))return null;
+  const m={};
+  for(const part of parts.slice(1)){
+    const i=part.indexOf(":");
+    if(i<=0)return null;
+    const k=part.slice(0,i),v=part.slice(i+1);
+    if(m[k]!=null)return null;
+    m[k]=v;
+  }
+  if(Object.keys(m).length!==8)return null;
+  const AV={N:.85,A:.62,L:.55,P:.2}[m.AV],AC={L:.77,H:.44}[m.AC],UI={N:.85,R:.62}[m.UI];
+  const S=m.S;if(AV==null||AC==null||UI==null||(S!=="U"&&S!=="C"))return null;
+  const PR=S==="U"?{N:.85,L:.62,H:.27}[m.PR]:{N:.85,L:.68,H:.5}[m.PR];
+  const C={H:.56,L:.22,N:0}[m.C],I={H:.56,L:.22,N:0}[m.I],A={H:.56,L:.22,N:0}[m.A];
+  if([PR,C,I,A].some(v=>v==null))return null;
+  const iss=1-((1-C)*(1-I)*(1-A));
+  const impact=S==="U"?6.42*iss:7.52*(iss-0.029)-3.25*Math.pow(Math.max(iss-0.02,0),15);
+  const exploit=8.22*AV*AC*PR*UI;
+  if(impact<=0)return 0;
+  const raw=S==="U"?Math.min(impact+exploit,10):Math.min(1.08*(impact+exploit),10);
+  return Math.ceil(raw*10-1e-9)/10;
+}
+const SEV_ORDER={critical:5,high:4,medium:3,low:2,unknown:1,none:0};
+function sevBucket(score,word){
+  if(typeof score==="number"&&isFinite(score)){
+    const s=Math.min(10,Math.max(0,score));
+    if(s>=9)return"critical";if(s>=7)return"high";if(s>=4)return"medium";if(s>0)return"low";return"none";
+  }
+  return embeddedBucket(null,word);
+}
+const ECO_ALIAS={pypi:"pypi",python:"pypi",npm:"npm",maven:"maven",nuget:"nuget",
+  cargo:"cargo",crates:"cargo",gem:"gem",rubygems:"gem",go:"golang",golang:"golang",
+  composer:"composer",packagist:"composer",deb:"deb",debian:"deb",rpm:"rpm",
+  apk:"apk",alpine:"apk",hex:"hex",pub:"pub",cocoapods:"cocoapods",swift:"swift"};
+function normEco(e){const k=String(e||"").toLowerCase().replace(/[^a-z]/g,"");
+  return ECO_ALIAS[k]||k;}
+function affectedMatches(a,comp){
+  if(!comp)return true;
+  const pkg=isObj(a)&&isObj(a.package)?a.package:{};
+  if(str(pkg.purl)){
+    const ap=parsePurl(str(pkg.purl));
+    const cp=comp.scanPurl?parsePurl(comp.scanPurl):(comp.purl?parsePurl(comp.purl):null);
+    if(ap&&cp)return ap.type===cp.type&&
+      ap.namespace.toLowerCase()===cp.namespace.toLowerCase()&&
+      ap.name.toLowerCase()===cp.name.toLowerCase();
+  }
+  if(str(pkg.name)){
+    const ecoOk=!str(pkg.ecosystem)||normEco(pkg.ecosystem)===normEco(comp.ecosystem);
+    const compNames=[comp.name,comp.name.split("/").pop()].map(x=>String(x).toLowerCase());
+    return ecoOk&&compNames.includes(str(pkg.name).toLowerCase());
+  }
+  return false;
+}
+function extractVuln(v,comp){
+  v=isObj(v)?v:{};
+  let score=null,vector="",otherVector="";
+  (Array.isArray(v.severity)?v.severity:[]).forEach(s=>{
+    if(!isObj(s)||!str(s.score))return;
+    if(str(s.type)==="CVSS_V3"){
+      const sc=cvss31(str(s.score));
+      if(sc!=null&&(score==null||sc>score)){score=sc;vector=str(s.score);}
+      else if(!otherVector)otherVector=str(s.score);
+    }else if(!otherVector)otherVector=str(s.score);
+  });
+  if(!vector)vector=otherVector;
+  const word=isObj(v.database_specific)?str(v.database_specific.severity):"";
+  const fixed=[],fixedOther=[];
+  let anyAffected=false,anyMatch=false;
+  (Array.isArray(v.affected)?v.affected:[]).forEach(a=>{
+    if(!isObj(a))return;
+    anyAffected=true;
+    const match=affectedMatches(a,comp);
+    if(match)anyMatch=true;
+    (Array.isArray(a.ranges)?a.ranges:[]).forEach(r=>{
+      if(!isObj(r)||str(r.type).toUpperCase()==="GIT")return;
+      (Array.isArray(r.events)?r.events:[]).forEach(e=>{
+        if(isObj(e)&&str(e.fixed)){
+          const list=match?fixed:fixedOther;
+          if(!list.includes(str(e.fixed)))list.push(str(e.fixed));
+        }});
+    });
+  });
+  return {id:str(v.id),summary:str(v.summary)||str(v.details),
+    aliases:(Array.isArray(v.aliases)?v.aliases:[]).map(str).filter(Boolean),
+    score,vector,severityWord:word,bucket:sevBucket(score,word),
+    fixed,fixedOther:(!anyMatch&&anyAffected)?fixedOther:[],
+    detailFetched:true,
+    published:str(v.published),modified:str(v.modified)};
+}
+function analyzeLocal(comps,deps,rootRef){
+  const eco={},lic={permissive:0,weak:0,strong:0,unknown:0};
+  const missing={purl:0,version:0,license:0,hash:0,supplier:0};
+  const purlCount=new Map();
+  comps.forEach(c=>{
+    const e=c.ecosystem&&c.ecosystem!=="unknown"?c.ecosystem:"unknown";
+    eco[e]=(eco[e]||0)+1;
+    lic[c.licenseCat]=(lic[c.licenseCat]||0)+1;
+    if(!c.scanPurl)missing.purl++;
+    if(!c.version||/^(NOASSERTION|NONE)$/i.test(c.version))missing.version++;
+    const realIds=(c.licenseIds||[]).filter(id=>!/^(NOASSERTION|NONE)$/i.test(id));
+    if(!c.licenseExpr||!realIds.length)missing.license++;
+    if(!c.hashes.length)missing.hash++;
+    if(!c.supplier)missing.supplier++;
+    if(c.scanPurl){const k=purlKey(c.scanPurl);
+      const cur=purlCount.get(k)||{purl:c.scanPurl,n:0};cur.n++;purlCount.set(k,cur);}
+  });
+  const dups=[...purlCount.values()].filter(d=>d.n>1);
+  const n=comps.length||1;
+  const missTotal=missing.purl+missing.version+missing.license+missing.hash+missing.supplier;
+  let completeness=Math.round(100*(1-missTotal/(5*n)));
+  if(missTotal>0)completeness=Math.min(99,completeness);
+  if(missTotal===0)completeness=100;
+  completeness=Math.max(0,completeness);
+  const ecoCount=Object.keys(eco).filter(k=>k!=="unknown").length;
+  /* dependency analysis: partition every component exactly once */
+  const graph=new Map();
+  (Array.isArray(deps)?deps:[]).forEach(d=>{
+    if(!isObj(d)||!str(d.ref))return;
+    const ref=str(d.ref);
+    if(!graph.has(ref))graph.set(ref,new Set());
+    (Array.isArray(d.dependsOn)?d.dependsOn:[]).map(str).filter(Boolean)
+      .forEach(x=>graph.get(ref).add(x));
+  });
+  const root=[],direct=[],transitive=[],orphans=[];
+  const hasDeps=graph.size>0;
+  if(hasDeps){
+    const depended=new Set();
+    graph.forEach(ds=>ds.forEach(x=>depended.add(x)));
+    let roots;
+    if(rootRef&&(graph.has(rootRef)||comps.some(c=>c.ref===rootRef)))roots=[rootRef];
+    else roots=[...graph.keys()].filter(r=>!depended.has(r));
+    const rootSet=new Set(roots);
+    const directSet=new Set();
+    roots.forEach(r=>(graph.get(r)||[]).forEach(x=>{if(!rootSet.has(x))directSet.add(x);}));
+    const seen=new Set([...rootSet,...directSet]);
+    const queue=[...directSet];
+    for(let qi=0;qi<queue.length;qi++){
+      (graph.get(queue[qi])||[]).forEach(x=>{
+        if(!seen.has(x)){seen.add(x);queue.push(x);}});
+    }
+    comps.forEach(c=>{
+      if(c.ref&&rootSet.has(c.ref))root.push(c);
+      else if(c.ref&&directSet.has(c.ref))direct.push(c);
+      else if(c.ref&&seen.has(c.ref))transitive.push(c);
+      else orphans.push(c);
+    });
+  }
+  return {eco,ecoCount,lic,missing,dups,completeness,missTotal,
+    root,direct,transitive,orphans,hasDeps};
+}
+function embeddedExtras(comps,embedded){
+  /* Embedded vulns not already reported by OSV for an affected component. */
+  const extras=[];
+  const byRef=new Map(comps.filter(c=>c.ref).map(c=>[c.ref,c]));
+  (Array.isArray(embedded)?embedded:[]).forEach(v=>{
+    const affected=(v.affects||[]).map(r=>byRef.get(r)).filter(Boolean);
+    const knownIds=new Set();
+    (affected.length?affected:comps).forEach(c=>c.vulns.forEach(x=>{
+      knownIds.add(x.id);(x.aliases||[]).forEach(a=>knownIds.add(a));}));
+    if(v.id&&knownIds.has(v.id))return;
+    extras.push({vuln:v,affected});
+  });
+  return extras;
+}
+function healthScore(comps,local,embedded){
+  const deductions=[];const n=comps.length;
+  if(!n)return{score:null,deductions,buckets:{critical:0,high:0,medium:0,low:0,unknown:0,none:0},
+    vulnComps:0,totalVulns:0,uniqueVulns:0,unchecked:0,totalDeductions:0,capped:false,embeddedCount:0};
+  const add=(key,points,detail)=>{if(points>0.05)
+    deductions.push({key,points:Math.round(points*10)/10,detail});};
+  const buckets={critical:0,high:0,medium:0,low:0,unknown:0,none:0};
+  const vulnCompSet=new Set();const uniqueIds=new Set();
+  comps.forEach(c=>c.vulns.forEach(v=>{
+    buckets[v.bucket]=(buckets[v.bucket]||0)+1;
+    vulnCompSet.add(c);if(v.id)uniqueIds.add(v.id);}));
+  const extras=embeddedExtras(comps,embedded);
+  extras.forEach(({vuln,affected})=>{
+    buckets[vuln.bucket]=(buckets[vuln.bucket]||0)+1;
+    if(vuln.id)uniqueIds.add(vuln.id);
+    affected.forEach(c=>vulnCompSet.add(c));
+  });
+  add("critVuln",Math.min(40,buckets.critical*12),buckets.critical);
+  add("highVuln",Math.min(25,buckets.high*6),buckets.high);
+  add("medVuln",Math.min(12,buckets.medium*2.5),buckets.medium);
+  add("lowVuln",Math.min(5,buckets.low*1),buckets.low);
+  add("unknownVuln",Math.min(8,buckets.unknown*2),buckets.unknown);
+  add("strongLic",Math.min(15,local.lic.strong*5),local.lic.strong);
+  add("unknownLic",Math.min(10,(local.lic.unknown/n)*14),local.lic.unknown);
+  add("weakLic",Math.min(6,local.lic.weak*2),local.lic.weak);
+  add("missingData",Math.min(15,(local.missTotal/(5*n))*18),local.missTotal);
+  add("dups",Math.min(5,local.dups.length*2),local.dups.length);
+  const unchecked=comps.filter(c=>c.status==="unchecked").length;
+  add("unchecked",Math.min(10,(unchecked/n)*12),unchecked);
+  const total=deductions.reduce((s,d)=>s+d.points,0);
+  return {score:Math.max(0,Math.round(100-total)),deductions,
+    vulnComps:vulnCompSet.size,buckets,
+    totalVulns:comps.reduce((s,c)=>s+c.vulns.length,0)+extras.length,
+    uniqueVulns:uniqueIds.size,unchecked,
+    totalDeductions:Math.round(total*10)/10,capped:total>100,
+    embeddedCount:extras.length};
+}
+function maxBucket(c){let b="none";c.vulns.forEach(v=>{
+  if(SEV_ORDER[v.bucket]>SEV_ORDER[b])b=v.bucket;});return b;}
+function riskScore(c){
+  const maxScore=c.vulns.reduce((m,v)=>Math.max(m,v.score==null?-1:v.score),-1);
+  return SEV_ORDER[maxBucket(c)]*1000+Math.max(0,maxScore)*10+
+    Math.min(c.vulns.length,10)*2+LIC_RANK[c.licenseCat];
+}
+function remediation(comps,embedded){
+  const items=[];
+  comps.forEach(c=>{
+    if(c.vulns.length){
+      const sorted=c.vulns.slice().sort((a,b)=>
+        SEV_ORDER[b.bucket]-SEV_ORDER[a.bucket]||(b.score||-1)-(a.score||-1));
+      const fixed=[...new Set(sorted.flatMap(v=>v.fixed||[]))];
+      items.push({comp:c,kind:"upgrade",bucket:maxBucket(c),
+        maxScore:Math.max(...c.vulns.map(v=>v.score==null?-1:v.score)),
+        fixed,ids:sorted.map(v=>v.id),
+        fixedById:sorted.map(v=>({id:v.id,fixed:v.fixed||[],
+          detailFetched:v.detailFetched!==false})),
+        anyDetailMissing:sorted.some(v=>v.detailFetched===false)});
+    }
+    if(c.licenseCat==="strong"||c.licenseCat==="unknown"){
+      items.push({comp:c,kind:"license",
+        bucket:c.licenseCat==="strong"?"high":"medium",maxScore:-1,fixed:[],ids:[]});
+    }
+    if(c.status==="unchecked"){
+      items.push({comp:c,kind:"unchecked",bucket:"unknown",maxScore:-1,fixed:[],ids:[]});
+    }
+  });
+  embeddedExtras(comps,embedded).forEach(({vuln,affected})=>{
+    items.push({comp:affected[0]||{name:vuln.id||"embedded",version:"",purl:""},
+      kind:"embedded",bucket:vuln.bucket,
+      maxScore:vuln.score==null?-1:vuln.score,fixed:[],ids:vuln.id?[vuln.id]:[],
+      embedded:vuln,affectedNames:affected.map(c=>c.name)});
+  });
+  const group={upgrade:0,embedded:0,license:1,unchecked:2};
+  const rank=b=>b==="unknown"?2.5:SEV_ORDER[b];
+  items.sort((a,b)=>(group[a.kind]-group[b.kind])||
+    (rank(b.bucket)-rank(a.bucket))||(b.maxScore-a.maxScore)||
+    String(a.comp.name).localeCompare(String(b.comp.name)));
+  return items;
+}
+function csvCell(s){
+  s=String(s==null?"":s);
+  if(/^\s*[=+\-@\t\r]/.test(s))s="'"+s;
+  return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function mdEscape(s){
+  return String(s==null?"":s).replace(/\r?\n/g," ")
+    .replace(/\\/g,"\\\\").replace(/([`*_[\]<>|#])/g,"\\$1");
+}
+function mdCode(s){
+  return "`"+String(s==null?"":s).replace(/\r?\n/g," ").replace(/`/g,"'")+"`";
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={parsePurl,cleanPurl,purlKey,parseCycloneDX,parseSPDX,
+    parseManualPurls,detectAndParse,classifyLicenseExpr,classifyLicenseId,
+    cvss31,sevBucket,extractVuln,analyzeLocal,healthScore,remediation,
+    embeddedExtras,riskScore,maxBucket,csvCell,mdEscape,mdCode,mkComp};
+}
+</script>
+<script>
+"use strict";
+/* ============ UI ============ */
+const I18N={
+ar:{title:"استوديو مخاطر SBOM والتراخيص",subtitle:"حلّل قائمة مكونات البرمجيات (SBOM) بصيغ CycloneDX وSPDX، وافحص الثغرات حياً عبر OSV.dev، وصنّف التراخيص، واحصل على درجة صحة شفافة وخطة إصلاح مرتبة.",credit:"المبرمج مرتضى / Programmer Mortada",contact:"للتواصل",
+dashTitle:"لوحة التحكم",dashHint:"مؤشرات حقيقية محسوبة من تحليلك الحالي — تتحدث فوراً مع كل تغيير. ابدأ بلصق SBOM أو جرّب المثال.",
+ecoChart:"المكونات حسب النظام البيئي",licChart:"المكونات حسب فئة الترخيص",sevChart:"الثغرات حسب الخطورة",
+healthTitle:"درجة الصحة والخصومات",logTitle:"سجل الأحداث (آخر 60)",
+inputTitle:"إدخال SBOM أو purls",inputHint:"الصق CycloneDX JSON أو SPDX JSON أو ارفع ملفاً (حتى 5MB)، أو أدخل قائمة purls يدوياً — أو اجمع بينهما.",
+privacy:"🔒 الخصوصية: لا يُرسَل SBOM كاملاً إلى أي خادم. التحليل المحلي يتم في متصفحك، وفقط عناوين purl للمكونات تُرسَل إلى OSV.dev لفحص الثغرات.",
+sbomLabel:"SBOM (CycloneDX / SPDX JSON)",upload:"رفع ملف",sample:"تحميل مثال تجريبي",
+purlLabel:"قائمة purls يدوية (سطر لكل مكوّن)",purlHint:"مثال: pkg:npm/lodash@4.17.20 — الأسطر التي تبدأ بـ # تُتجاهل.",
+analyze:"تحليل",rescan:"إعادة فحص OSV",autoScan:"فحص ثغرات OSV تلقائياً بعد التحليل",clear:"مسح الكل",
+compTitle:"المكونات",expMd:"تصدير خطة إصلاح Markdown",copyMd:"نسخ خطة الإصلاح",
+qualityTitle:"جودة SBOM واكتمال البيانات",qualityHint:"ما ينقص كل مكوّن ليكون قابلاً للتتبع والفحص.",
+depTitle:"رسم التبعيات",depHint:"من قسم dependencies في CycloneDX أو relationships في SPDX إن وُجد.",
+remedTitle:"خطة الإصلاح المرتبة",remedHint:"الترتيب: ثغرات (الأخطر أولاً، وغير المصنفة فوق المنخفضة) ثم مراجعة تراخيص ثم غير مفحوص. إصدارات الإصلاح مذكورة لكل ثغرة على حدة.",
+embeddedTitle:"ثغرات مضمّنة في SBOM",embeddedHint:"من قسم vulnerabilities داخل CycloneDX نفسه إن وُجد — تُحتسب في المؤشرات والصحة وخطة الإصلاح دون ازدواج مع ما وجده OSV.",
+historyTitle:"سجل التحليلات السابقة",historyHint:"ملخصات فقط محفوظة محلياً في متصفحك (localStorage) — لا تُحفظ بيانات SBOM نفسها.",
+clearHistory:"مسح السجل",send:"إرسال",
+kComp:"إجمالي المكونات",kEco:"أنظمة بيئية",kVulnComp:"مكونات مصابة",kVulns:"وقوعات الثغرات (مكوّن×ثغرة)",kCritHigh:"حرجة / عالية",kLicRisk:"تراخيص قوية / مجهولة",kComplete:"اكتمال البيانات",kHealth:"درجة الصحة",
+searchPh:"ابحث: اسم إصدار مورّد معرّف ثغرة ترخيص… (كلمات متعددة)",
+fAll:"الكل",fVuln:"مصاب فقط",fClean:"نظيف (مفحوص)",fUnk:"غير مفحوص",fLic:"ترخيص خطر",
+sRisk:"فرز: الأخطر أولاً",sName:"فرز: الاسم",sEco:"فرز: النظام البيئي",sLic:"فرز: خطورة الترخيص",
+thName:"المكوّن",thEco:"النظام",thLic:"الترخيص",thStatus:"الحالة",thVulns:"الثغرات",
+noData:"لا توجد بيانات بعد — الصق SBOM أو purls واضغط «تحليل»، أو حمّل المثال التجريبي.",
+noMatch:"لا مكونات تطابق البحث/الفلتر الحالي.",
+stVuln:"مصاب",stClean:"نظيف",stUnk:"غير مفحوص",
+licPerm:"متساهل",licWeak:"كوبي‌لفت ضعيف",licStrong:"كوبي‌لفت قوي",licUnknown:"مجهول",
+sevCritical:"حرجة",sevHigh:"عالية",sevMedium:"متوسطة",sevLow:"منخفضة",sevUnknown:"غير مصنفة",sevNone:"بلا خطورة",
+healthOf:"درجة الصحة",noDeduct:"لا خصومات — كل المؤشرات سليمة ضمن ما تم فحصه.",
+dedCritVuln:"ثغرات حرجة",dedHighVuln:"ثغرات عالية",dedMedVuln:"ثغرات متوسطة",dedLowVuln:"ثغرات منخفضة",
+dedStrongLic:"تراخيص كوبي‌لفت قوية",dedUnknownLic:"تراخيص مجهولة",dedWeakLic:"تراخيص كوبي‌لفت ضعيفة",
+dedMissingData:"بيانات مفقودة (purl/إصدار/ترخيص/بصمة/مورّد)",dedDups:"purls مكررة",dedUnchecked:"مكونات غير مفحوصة",
+qMissingPurl:"بلا purl صالح قابل للفحص (مفقود/فاسد/بلا إصدار)",qMissingVersion:"بلا إصدار",qMissingLicense:"بلا ترخيص",qMissingHash:"بلا بصمة (hash)",qMissingSupplier:"بلا مورّد",qDups:"purls مكررة",qComplete:"اكتمال البيانات الكلي",
+depDirect:"مباشرة",depTransitive:"غير مباشرة (متعدية)",depOrphan:"غير قابلة للوصول / خارج الرسم",depNone:"لا يوجد رسم تبعيات في هذا الإدخال — أضف قسم dependencies (CycloneDX) أو relationships (SPDX) لتحليل المباشر/غير المباشر.",
+remUpgrade:"رقِّ",remNoFix:"لا إصدار إصلاح معلن في OSV لهذه الثغرة — راجع الرابط وقيّم التخفيف/الاستبدال.",
+remLicense:"راجع الترخيص",remUnchecked:"لم يُفحص — أضف purl صالحاً أو أعد الفحص عند عودة الشبكة",
+remNone:"لا إجراءات مطلوبة ضمن البيانات الحالية. إن كانت مكونات غير مفحوصة فالنتيجة ليست «نظيفة» بالكامل.",
+embNone:"لا ثغرات مضمّنة في هذا SBOM.",
+histNone:"لا تحليلات سابقة محفوظة بعد.",
+detailTitle:"تفاصيل المكوّن",dVersion:"الإصدار",dEco:"النظام البيئي",dType:"النوع",dScope:"النطاق",dSupplier:"المورّد",dLicense:"الترخيص",dHashes:"البصمات",dStatus:"حالة الفحص",dNone:"—",
+reasonNoPurl:"لا purl — تعذّر الفحص",reasonBadPurl:"purl غير صالح",reasonNotScanned:"لم يُفحص بعد",reasonNet:"فشل الشبكة/الفحص",reasonClean:"فُحص في OSV: لا ثغرات معروفة لهذا الإصدار",
+fixedIn:"الإصلاح في",
+errEmpty:"أدخل SBOM أو قائمة purls أولاً — أو حمّل المثال التجريبي.",
+errJson:"JSON غير صالح: تأكد من نسخ الملف كاملاً دون اقتطاع.",
+errUnsupported:"صيغة غير مدعومة: المقبول CycloneDX JSON (bomFormat) أو SPDX 2.x JSON فقط (spdxVersion/packages) أو قائمة purls. ملفات SPDX tag-value وSPDX 3.x غير مدعومة.",
+errBig:"الملف كبير جداً (الحد 5MB). قسّم SBOM أو احذف الأقسام غير اللازمة.",
+errNoComps:"لم يُعثر على مكونات في هذا الإدخال.",
+okParsed:"تم تحليل {n} مكوّناً من {fmt}.",
+scanning:"جارٍ فحص OSV… دفعة {a}/{b}",
+scanDone:"اكتمل فحص OSV: {v} مكوّناً مصاباً، {t} ثغرة إجمالاً، {u} غير مفحوص.",
+scanFail:"تعذّر الوصول إلى OSV.dev — المكونات المتأثرة معلّمة «غير مفحوص» وليست نظيفة. تحقق من الشبكة وأعد الفحص.",
+scanCap:"تنبيه: جُلبت تفاصيل أول {cap} ثغرة فريدة فقط (سقف معلن)؛ بقية الثغرات معروفة بالمعرّف دون تفاصيل خطورة.",
+sampleNote:"مثال تجريبي: SBOM صغير بإصدارات قديمة معروفة الثغرات وتراخيص متنوعة — النتائج تُحسب وتُفحص حياً الآن فعلياً.",
+logReady:"الاستوديو جاهز — بانتظار إدخال.",logParsed:"حُلّل {n} مكوّناً ({fmt})",logScanStart:"بدأ فحص OSV لـ {n} purl",logScanEnd:"انتهى فحص OSV: {v} مصاب / {t} ثغرة",logScanErr:"فشل فحص OSV — حالة غير مفحوص",logExport:"صُدّر {kind}",logCopied:"نُسخت خطة الإصلاح",logSample:"حُمّل المثال التجريبي",logFile:"قُرئ ملف {name}",logClear:"مُسح الإدخال والنتائج",
+copied:"تم النسخ ✓",copyFail:"تعذّر النسخ التلقائي — صدّر Markdown بدلاً من ذلك.",
+exportEmpty:"لا بيانات للتصدير بعد — حلّل أولاً.",
+histLine:"{date} — {n} مكوّناً · {v} مصاب · {t} وقوع ثغرة · {u} غير مفحوص · صحة {h} · {fmt}{extra}",
+sabHello:"أهلاً! أنا صابونة AI 🧼 اسألني عن هذا الاستوديو أو عن نتائج تحليلك الحالي، أو اسأل سؤالاً عاماً.",
+sabPh:"اسأل صابونة AI…",sabThink:"صابونة تفكّر",sabDown:"تعذّر الوصول إلى خادم صابونة الآن — جرّب بعد قليل. (أسئلة المشروع والبيانات تُجاب محلياً دائماً)",
+skip:"تخطَّ إلى المحتوى",glossary:"ما SBOM؟ قائمة مكونات برمجياتك وإصداراتها وتراخيصها. وما purl؟ عنوان موحّد للمكوّن مثل pkg:npm/lodash@4.17.20 (النظام/الاسم@الإصدار) يُستخدم لفحصه في OSV. حد المكونات 5000، ويُعرض في الجدول أول 300 صف مطابق. درجات CVSS v4/v2 لا تُحسب هنا — تُصنَّف من وصف الخطورة إن وُجد وإلا «غير مصنفة».",
+rowHint:"اضغط أي صف (أو Enter/مسافة عند تركيزه) لعرض تفاصيل المكوّن وثغراته.",
+searchLabel:"بحث المكونات",filterLabel:"فلتر الحالة",sortLabel:"فرز المكونات",sabLabel:"رسالتك إلى صابونة AI",
+expScopeLabel:"نطاق التصدير",expAll:"تصدير: الكل",expFiltered:"تصدير: المفلتر فقط",
+sampleBadge:"⚠ هذه نتائج المثال التجريبي (بيانات عينة) — ليست SBOM حقيقياً من مشروعك.",
+reasonNoVersion:"purl بلا إصدار — لا يمكن فحص إصدار محدد",reasonTruncated:"رد OSV ناقص — لم يُفحص",
+dedUnknownVuln:"ثغرات غير مصنفة الخطورة",healthCapped:"مجموع الخصومات {total} يتجاوز 100، لذا قُصّت الدرجة عند 0.",
+embeddedCounted:"يشمل {n} ثغرة مضمّنة في SBOM (دون ازدواج مع OSV).",
+otherEco:"أخرى ({n} نظاماً)",showingOf:"عرض {a} من {b}",tableCount:"{n} مكوّناً مطابقاً — يُرسم أول {a} صف (سقف معلن 300).",
+closeDetail:"إغلاق التفاصيل",detailMissing:"تفاصيل غير مجلوبة (سقف/فشل جلب) — إصدار الإصلاح غير معروف بعد، وليس «لا إصلاح».",
+fixedOther:"إصدارات إصلاح لفروع/حزم أخرى في نفس التنبيه: {v} — تحقق أنها تنطبق على فرعك.",
+cvssNote:"درجة CVSS v4/v2 غير محسوبة في هذه الأداة؛ التصنيف من وصف الخطورة إن وُجد.",
+errMalformed:"بنية SBOM تالفة: أقسام المكونات ليست بالشكل المتوقع. صحّح الملف وأعد المحاولة.",
+errSpdx3:"SPDX 3.x غير مدعوم — المقبول SPDX 2.x JSON فقط. صدّر الملف بصيغة SPDX 2.x JSON.",
+errTooMany:"تجاوز الإدخال حد 5000 مكوّن (أو حجم purls اليدوية) — قسّمه إلى أجزاء.",
+errFileRead:"تعذّرت قراءة الملف نفسه (ليست مشكلة JSON) — جرّب ملفاً آخر.",
+warnSkipped:"تُخطّي {n} عنصراً تالفاً في SBOM.",warnBadLines:"{n} سطر purl غير صالح (معلّم غير مفحوص).",
+scanDetailFail:"تعذّر جلب تفاصيل {n} ثغرة — معروفة بالمعرّف فقط وخطورتها غير مصنفة.",
+scanTruncated:"رد OSV كان ناقصاً لبعض الدفعات — المتأثرة معلّمة غير مفحوص وليست نظيفة.",
+histSample:" · عينة",histFailed:" · فشل فحص جزئي",
+logAnalyzeFail:"فشل التحليل — مُسحت النتائج القديمة",logHistClear:"مُسح سجل التحليلات",logDetailFail:"فشل جلب تفاصيل {n} ثغرة",
+remEmbedded:"ثغرة مضمّنة في SBOM",remAffects:"تؤثر في",remPerVuln:"الإصلاح لكل ثغرة",
+depRoot:"الجذر",moreNames:"+{n} أخرى",
+exportDone:"تم التصدير ({scope}).",scopeAll:"كل المكونات",scopeFiltered:"المفلترة فقط",
+metaDesc:"حلّل SBOM بصيغ CycloneDX وSPDX 2.x JSON في متصفحك، وافحص الثغرات حياً عبر OSV.dev بعناوين purl، وصنّف التراخيص، واحصل على درجة صحة شفافة وخطة إصلاح. المبرمج مرتضى.",
+sabOpen:"فتح مساعد صابونة AI",sabClose:"إغلاق مساعد صابونة AI",newTab:"يفتح في تبويب جديد",
+chips:["ما هذا المشروع؟","كيف أستخدمه؟","لخّص نتائجي","ما أخطر مكوّن؟","اشرح درجة الصحة","ماذا تعني فئات التراخيص؟"]
+},
+en:{title:"SBOM Risk & License Studio",subtitle:"Analyze a Software Bill of Materials (CycloneDX & SPDX), check vulnerabilities live via OSV.dev, classify licenses, and get a transparent health score with a prioritized remediation plan.",credit:"Programmer Mortada / المبرمج مرتضى",contact:"Contact",
+dashTitle:"Dashboard",dashHint:"Real indicators computed from your current analysis — updated instantly on every change. Paste an SBOM or load the sample to begin.",
+ecoChart:"Components by ecosystem",licChart:"Components by license category",sevChart:"Vulnerabilities by severity",
+healthTitle:"Health score & deductions",logTitle:"Event log (latest 60)",
+inputTitle:"SBOM / purl input",inputHint:"Paste CycloneDX JSON or SPDX JSON, upload a file (up to 5MB), enter a manual purl list — or combine both.",
+privacy:"🔒 Privacy: your full SBOM is never sent to any server. Local analysis runs in your browser; only component purls go to OSV.dev for vulnerability checks.",
+sbomLabel:"SBOM (CycloneDX / SPDX JSON)",upload:"Upload file",sample:"Load sample",
+purlLabel:"Manual purl list (one per line)",purlHint:"Example: pkg:npm/lodash@4.17.20 — lines starting with # are ignored.",
+analyze:"Analyze",rescan:"Re-scan OSV",autoScan:"Auto-check OSV after analysis",clear:"Clear all",
+compTitle:"Components",expMd:"Export remediation Markdown",copyMd:"Copy remediation plan",
+qualityTitle:"SBOM quality & completeness",qualityHint:"What each component is missing to be traceable and checkable.",
+depTitle:"Dependency graph",depHint:"From CycloneDX dependencies or SPDX relationships, when present.",
+remedTitle:"Prioritized remediation plan",remedHint:"Order: vulnerabilities first (most dangerous first, unclassified above low), then license review, then unchecked. Fixed versions are listed per advisory.",
+embeddedTitle:"Vulnerabilities embedded in the SBOM",embeddedHint:"From the CycloneDX vulnerabilities section itself, when present — counted in KPIs, health and remediation without double-counting OSV findings.",
+historyTitle:"Previous analyses",historyHint:"Summaries only, stored locally in your browser (localStorage) — the SBOM itself is never stored.",
+clearHistory:"Clear history",send:"Send",
+kComp:"Total components",kEco:"Ecosystems",kVulnComp:"Vulnerable components",kVulns:"Vuln occurrences (comp×vuln)",kCritHigh:"Critical / High",kLicRisk:"Strong / unknown licenses",kComplete:"Data completeness",kHealth:"Health score",
+searchPh:"Search name, version, supplier, vuln ID, license… (multi-word)",
+fAll:"All",fVuln:"Vulnerable only",fClean:"Clean (checked)",fUnk:"Unchecked",fLic:"Risky license",
+sRisk:"Sort: riskiest first",sName:"Sort: name",sEco:"Sort: ecosystem",sLic:"Sort: license risk",
+thName:"Component",thEco:"Ecosystem",thLic:"License",thStatus:"Status",thVulns:"Vulns",
+noData:"No data yet — paste an SBOM or purls and press Analyze, or load the sample.",
+noMatch:"No components match the current search/filter.",
+stVuln:"Vulnerable",stClean:"Clean",stUnk:"Unchecked",
+licPerm:"Permissive",licWeak:"Weak copyleft",licStrong:"Strong copyleft",licUnknown:"Unknown",
+sevCritical:"Critical",sevHigh:"High",sevMedium:"Medium",sevLow:"Low",sevUnknown:"Unclassified",sevNone:"None",
+healthOf:"Health score",noDeduct:"No deductions — every checked indicator is healthy.",
+dedCritVuln:"Critical vulnerabilities",dedHighVuln:"High vulnerabilities",dedMedVuln:"Medium vulnerabilities",dedLowVuln:"Low vulnerabilities",
+dedStrongLic:"Strong copyleft licenses",dedUnknownLic:"Unknown licenses",dedWeakLic:"Weak copyleft licenses",
+dedMissingData:"Missing data (purl/version/license/hash/supplier)",dedDups:"Duplicate purls",dedUnchecked:"Unchecked components",
+qMissingPurl:"No valid checkable purl (missing/invalid/versionless)",qMissingVersion:"Missing version",qMissingLicense:"Missing license",qMissingHash:"Missing hash",qMissingSupplier:"Missing supplier",qDups:"Duplicate purls",qComplete:"Overall data completeness",
+depDirect:"Direct",depTransitive:"Transitive",depOrphan:"Unreachable / outside graph",depNone:"No dependency graph in this input — add CycloneDX dependencies or SPDX relationships to analyze direct vs transitive.",
+remUpgrade:"Upgrade",remNoFix:"No fixed version published on OSV for this advisory — review it and consider mitigation/replacement.",
+remLicense:"Review license",remUnchecked:"Unchecked — add a valid purl or re-scan when the network returns",
+remNone:"No actions required within the current data. If some components are unchecked, the result is not fully “clean”.",
+embNone:"No vulnerabilities embedded in this SBOM.",
+histNone:"No previous analyses stored yet.",
+detailTitle:"Component details",dVersion:"Version",dEco:"Ecosystem",dType:"Type",dScope:"Scope",dSupplier:"Supplier",dLicense:"License",dHashes:"Hashes",dStatus:"Check status",dNone:"—",
+reasonNoPurl:"No purl — cannot check",reasonBadPurl:"Invalid purl",reasonNotScanned:"Not scanned yet",reasonNet:"Network/check failure",reasonClean:"Checked on OSV: no known vulnerabilities for this version",
+fixedIn:"Fixed in",
+errEmpty:"Enter an SBOM or a purl list first — or load the sample.",
+errJson:"Invalid JSON: make sure the file was copied in full.",
+errUnsupported:"Unsupported format: accepted are CycloneDX JSON (bomFormat), SPDX 2.x JSON only (spdxVersion/packages), or a purl list. SPDX tag-value and SPDX 3.x are not supported.",
+errBig:"File too large (5MB limit). Split the SBOM or trim unneeded sections.",
+errNoComps:"No components found in this input.",
+okParsed:"Analyzed {n} components from {fmt}.",
+scanning:"Checking OSV… batch {a}/{b}",
+scanDone:"OSV check complete: {v} vulnerable components, {t} total vulnerabilities, {u} unchecked.",
+scanFail:"Could not reach OSV.dev — affected components are marked “unchecked”, not clean. Check the network and re-scan.",
+scanCap:"Note: details were fetched for the first {cap} unique vulnerabilities only (declared cap); the rest are known by ID without severity details.",
+sampleNote:"Sample input: a small SBOM with known-old versions and mixed licenses — results are computed and checked live right now.",
+logReady:"Studio ready — waiting for input.",logParsed:"Analyzed {n} components ({fmt})",logScanStart:"OSV check started for {n} purls",logScanEnd:"OSV check done: {v} vulnerable / {t} vulns",logScanErr:"OSV check failed — unchecked state",logExport:"Exported {kind}",logCopied:"Remediation plan copied",logSample:"Sample loaded",logFile:"Read file {name}",logClear:"Input and results cleared",
+copied:"Copied ✓",copyFail:"Auto-copy failed — export Markdown instead.",
+exportEmpty:"Nothing to export yet — analyze first.",
+histLine:"{date} — {n} components · {v} vulnerable · {t} vuln occurrences · {u} unchecked · health {h} · {fmt}{extra}",
+sabHello:"Hi! I'm Sabouna AI 🧼 Ask me about this studio or your current results, or ask anything general.",
+sabPh:"Ask Sabouna AI…",sabThink:"Sabouna is thinking",sabDown:"Could not reach the Sabouna server right now — try again shortly. (Project/data questions are always answered locally)",
+skip:"Skip to content",glossary:"What is an SBOM? A list of your software components, versions and licenses. What is a purl? A standard component address like pkg:npm/lodash@4.17.20 (ecosystem/name@version) used to check it on OSV. Component cap 5000; the table renders the first 300 matching rows. CVSS v4/v2 scores are not computed here — severity comes from the advisory word if present, else “unclassified”.",
+rowHint:"Click any row (or press Enter/Space when focused) for component and vulnerability details.",
+searchLabel:"Search components",filterLabel:"Status filter",sortLabel:"Sort components",sabLabel:"Your message to Sabouna AI",
+expScopeLabel:"Export scope",expAll:"Export: all",expFiltered:"Export: filtered only",
+sampleBadge:"⚠ These are sample results (demo data) — not a real SBOM from your project.",
+reasonNoVersion:"Versionless purl — no specific version to check",reasonTruncated:"Truncated OSV response — not checked",
+dedUnknownVuln:"Unclassified-severity vulnerabilities",healthCapped:"Deductions total {total}, exceeding 100, so the score is floored at 0.",
+embeddedCounted:"Includes {n} SBOM-embedded vulnerabilities (no double-count with OSV).",
+otherEco:"Other ({n} ecosystems)",showingOf:"Showing {a} of {b}",tableCount:"{n} matching components — rendering first {a} rows (declared cap 300).",
+closeDetail:"Close details",detailMissing:"Details not fetched (cap/fetch failure) — fixed version unknown yet, not “no fix”.",
+fixedOther:"Fixed versions for other branches/packages in this advisory: {v} — verify they apply to your branch.",
+cvssNote:"CVSS v4/v2 scores are not computed in this tool; classification uses the severity word if present.",
+errMalformed:"Malformed SBOM structure: component sections are not in the expected shape. Fix the file and retry.",
+errSpdx3:"SPDX 3.x is not supported — only SPDX 2.x JSON is accepted. Export as SPDX 2.x JSON.",
+errTooMany:"Input exceeds the 5000-component cap (or manual purl size) — split it into parts.",
+errFileRead:"Could not read the file itself (not a JSON problem) — try another file.",
+warnSkipped:"Skipped {n} malformed SBOM elements.",warnBadLines:"{n} invalid purl lines (marked unchecked).",
+scanDetailFail:"Could not fetch details for {n} vulnerabilities — known by ID only, severity unclassified.",
+scanTruncated:"OSV response was truncated for some batches — affected components are unchecked, not clean.",
+histSample:" · sample",histFailed:" · partial scan failure",
+logAnalyzeFail:"Analysis failed — stale results cleared",logHistClear:"Analysis history cleared",logDetailFail:"Detail fetch failed for {n} vulnerabilities",
+remEmbedded:"SBOM-embedded vulnerability",remAffects:"affects",remPerVuln:"Fixed per advisory",
+depRoot:"Root",moreNames:"+{n} more",
+exportDone:"Exported ({scope}).",scopeAll:"all components",scopeFiltered:"filtered only",
+metaDesc:"Analyze CycloneDX and SPDX 2.x JSON SBOMs in your browser, check vulnerabilities live via OSV.dev by purl, classify licenses, and get a transparent health score and remediation plan. By Programmer Mortada.",
+sabOpen:"Open Sabouna AI assistant",sabClose:"Close Sabouna AI assistant",newTab:"opens in a new tab",
+chips:["What is this project?","How do I use it?","Summarize my results","What's the riskiest component?","Explain the health score","What do license categories mean?"]
+}};
+let lang="ar";try{const s=localStorage.getItem("sbom-lang");if(s==="ar"||s==="en")lang=s;}catch(e){}
+const $=id=>document.getElementById(id);
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+const fmt=(s,o)=>String(s).replace(/\{(\w+)\}/g,(_,k)=>o&&o[k]!=null?o[k]:"");
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+const MAX_COMPS=5000,TABLE_CAP=300;
+const state={comps:[],deps:[],rootRef:"",embedded:[],format:"",local:null,health:null,
+  selected:null,scanning:false,scanNotes:[],isSample:false,badLines:0,skipped:0,
+  gen:0,lastScanFailed:false,statusDesc:null};
+const logEntries=[];
+function addLog(key,params){logEntries.unshift({time:new Date(),key,params:params||{}});
+  if(logEntries.length>60)logEntries.pop();renderLog();}
+function renderLog(){
+  const box=$("eventLog");if(!box)return;box.textContent="";
+  logEntries.forEach(e=>{const d=el("div");
+    const tm=el("time",null,e.time.toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB"));
+    d.append(tm,document.createTextNode(fmt(t(e.key),e.params)));box.appendChild(d);});
+}
+/* status stored as key+params so language switch re-translates it */
+function showStatus(kind,parts){
+  state.statusDesc=parts?{kind,parts:Array.isArray(parts)?parts:[parts]}:null;
+  renderStatus();
+}
+function renderStatus(){
+  const box=$("statusBox");box.textContent="";
+  if(!state.statusDesc)return;
+  const msg=state.statusDesc.parts.map(p=>fmt(t(p.key),p.params||{})).join(" ");
+  box.appendChild(el("div","notice "+state.statusDesc.kind,msg));
+}
+function showExportStatus(kind,key,params){
+  const box=$("exportStatus");box.textContent="";
+  if(key)box.appendChild(el("div","notice "+kind,fmt(t(key),params||{})));
+}
+const KPI_DEFS=[
+ {key:"kComp",color:"#22d3ee",icon:'<path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 17l9 5 9-5"/>'},
+ {key:"kEco",color:"#a78bfa",icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>'},
+ {key:"kVulnComp",color:"#fb7185",icon:'<path d="M12 3 2 20h20L12 3Zm0 7v4m0 3v.5"/>'},
+ {key:"kVulns",color:"#fb923c",icon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>'},
+ {key:"kCritHigh",color:"#f43f5e",icon:'<path d="M12 3c1 4-4 5.5-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5 12 3Z"/>'},
+ {key:"kLicRisk",color:"#fbbf24",icon:'<path d="M6 3h9l4 4v14H6V3Zm9 0v4h4M9 12h6M9 16h6"/>'},
+ {key:"kComplete",color:"#34d399",icon:'<path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-6"/>'},
+ {key:"kHealth",color:"#38bdf8",icon:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>'}
+];
+function kpiValues(){
+  const c=state.comps,h=state.health,l=state.local;
+  if(!c.length)return["0","0","0","0","0","0","—","—"];
+  return[String(c.length),String(l.ecoCount),String(h.vulnComps),String(h.totalVulns),
+    String(h.buckets.critical+h.buckets.high),String(l.lic.strong+l.lic.unknown),
+    l.completeness+"%",h.score==null?"—":String(h.score)];
+}
+function renderKpis(){
+  const box=$("kpis");box.textContent="";const vals=kpiValues();
+  KPI_DEFS.forEach((d,i)=>{
+    const card=el("div","kpi");card.style.setProperty("--kc",d.color);
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("class","ic");svg.setAttribute("fill","none");
+    svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");
+    svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");
+    svg.setAttribute("aria-hidden","true");
+    svg.innerHTML=d.icon; /* static icon paths only */
+    card.append(svg,el("div","v",vals[i]),el("div","l",t(d.key)));
+    box.appendChild(card);
+  });
+  const banner=$("sampleBanner");
+  banner.hidden=!state.isSample||!state.comps.length;
+  banner.textContent=t("sampleBadge");
+}
+function barRow(name,n,max,color){
+  const row=el("div","bar-row");
+  const nm=el("span","nm",name);nm.title=name+": "+n;
+  row.appendChild(nm);
+  const track=el("div","track");track.title=name+": "+n;
+  const fill=el("div","fill");
+  if(color)fill.style.background=color;
+  track.appendChild(fill);row.appendChild(track);
+  row.appendChild(el("span","n",String(n)));
+  requestAnimationFrame(()=>{fill.style.width=(max?Math.max(n?2:0,Math.round(n/max*100)):0)+"%";});
+  return row;
+}
+function renderBars(boxId,entries,colors){
+  const box=$(boxId);box.textContent="";
+  if(!entries.length){box.appendChild(el("div","empty",t("noData")));return;}
+  const max=Math.max(...entries.map(e=>e[1]),1);
+  entries.forEach(([name,n],i)=>box.appendChild(barRow(name,n,max,colors&&colors[i])));
+}
+const SEV_COLORS={critical:"#f43f5e",high:"#fb923c",medium:"#fbbf24",low:"#38bdf8",unknown:"#a78bfa",none:"#34d399"};
+function sevLabel(b){return t("sev"+b.charAt(0).toUpperCase()+b.slice(1));}
+function licLabel(c){return t({permissive:"licPerm",weak:"licWeak",strong:"licStrong",unknown:"licUnknown"}[c]);}
+function renderDonut(){
+  const svg=$("sevDonut");const legend=$("sevLegend");legend.textContent="";
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  const NS="http://www.w3.org/2000/svg";
+  const buckets=state.health?state.health.buckets:{critical:0,high:0,medium:0,low:0,unknown:0,none:0};
+  const order=["critical","high","medium","low","unknown","none"];
+  const total=order.reduce((s,k)=>s+(buckets[k]||0),0);
+  svg.setAttribute("aria-label",t("sevChart")+": "+order.map(k=>sevLabel(k)+" "+(buckets[k]||0)).join(", "));
+  const bg=document.createElementNS(NS,"circle");
+  bg.setAttribute("cx",60);bg.setAttribute("cy",60);bg.setAttribute("r",46);
+  bg.setAttribute("fill","none");bg.setAttribute("stroke","rgba(255,255,255,.1)");bg.setAttribute("stroke-width",17);
+  svg.appendChild(bg);
+  const C=2*Math.PI*46;let offset=0;const segs=[];
+  order.forEach(k=>{
+    const n=buckets[k]||0;
+    if(total>0&&n>0){
+      const seg=document.createElementNS(NS,"circle");
+      seg.setAttribute("cx",60);seg.setAttribute("cy",60);seg.setAttribute("r",46);
+      seg.setAttribute("fill","none");seg.setAttribute("stroke",SEV_COLORS[k]);seg.setAttribute("stroke-width",17);
+      seg.setAttribute("stroke-dasharray","0 "+C);
+      seg.setAttribute("stroke-dashoffset",String(-offset));
+      seg.setAttribute("transform","rotate(-90 60 60)");
+      svg.appendChild(seg);
+      segs.push([seg,(n/total*C)+" "+C]);
+      offset+=n/total*C;
+    }
+    const li=el("div");const sw=el("i");sw.style.background=SEV_COLORS[k];
+    li.append(sw,document.createTextNode(sevLabel(k)+": "+n));legend.appendChild(li);
+  });
+  requestAnimationFrame(()=>segs.forEach(([seg,dash])=>seg.setAttribute("stroke-dasharray",dash)));
+  const txt=document.createElementNS(NS,"text");
+  txt.setAttribute("x",60);txt.setAttribute("y",66);txt.setAttribute("text-anchor","middle");
+  txt.setAttribute("fill","currentColor");txt.setAttribute("font-size","22");txt.setAttribute("font-weight","800");
+  txt.textContent=String(total);svg.appendChild(txt);
+}
+function badgeCls(b){return"b-"+({critical:"crit",high:"high",medium:"med",low:"low",unknown:"unknown",none:"unk"}[b]||"unk");}
+function statusBadge(c){
+  if(c.status==="vulnerable")return el("span","badge "+badgeCls(maxBucket(c)),t("stVuln")+" · "+c.vulns.length);
+  if(c.status==="clean")return el("span","badge b-clean",t("stClean"));
+  return el("span","badge b-unk",t("stUnk"));
+}
+function licBadge(c){
+  const cls={permissive:"b-perm",weak:"b-weak",strong:"b-strong",unknown:"b-unknown"}[c.licenseCat];
+  return el("span","badge "+cls,licLabel(c.licenseCat));
+}
+function renderCharts(){
+  const l=state.local;
+  if(!l){renderBars("ecoBars",[]);renderBars("licBars",[]);renderDonut();return;}
+  const ecoEntries=Object.entries(l.eco).sort((a,b)=>b[1]-a[1]);
+  let shown=ecoEntries.slice(0,8);
+  if(ecoEntries.length>8){
+    const rest=ecoEntries.slice(8);
+    shown=shown.concat([[fmt(t("otherEco"),{n:rest.length}),
+      rest.reduce((s,e)=>s+e[1],0)]]);
+  }
+  renderBars("ecoBars",shown);
+  renderBars("licBars",[["permissive",l.lic.permissive],["weak",l.lic.weak],["strong",l.lic.strong],["unknown",l.lic.unknown]].map(([k,n])=>[licLabel(k),n]),
+    ["linear-gradient(90deg,#059669,#34d399)","linear-gradient(90deg,#d97706,#fbbf24)","linear-gradient(90deg,#e11d48,#fb7185)","linear-gradient(90deg,#7c3aed,#a78bfa)"]);
+  renderDonut();
+}
+const DED_KEYS={critVuln:"dedCritVuln",highVuln:"dedHighVuln",medVuln:"dedMedVuln",lowVuln:"dedLowVuln",unknownVuln:"dedUnknownVuln",strongLic:"dedStrongLic",unknownLic:"dedUnknownLic",weakLic:"dedWeakLic",missingData:"dedMissingData",dups:"dedDups",unchecked:"dedUnchecked"};
+function renderHealth(){
+  const box=$("healthBox");box.textContent="";
+  if(!state.comps.length||!state.health||state.health.score==null){box.appendChild(el("div","empty",t("noData")));return;}
+  const head=el("div","row");
+  const big=el("span","scorebig",String(state.health.score));
+  big.style.color=state.health.score>=80?"var(--grn)":state.health.score>=55?"var(--amb)":"var(--red)";
+  head.append(big,el("span","hint",t("healthOf")+" / 100"));
+  box.appendChild(head);
+  if(state.health.embeddedCount)
+    box.appendChild(el("p","hint",fmt(t("embeddedCounted"),{n:state.health.embeddedCount})));
+  if(state.health.capped)
+    box.appendChild(el("p","hint",fmt(t("healthCapped"),{total:state.health.totalDeductions})));
+  if(!state.health.deductions.length){box.appendChild(el("p","hint",t("noDeduct")));return;}
+  const ul=el("ul","list");ul.style.marginTop="12px";
+  state.health.deductions.forEach(d=>{
+    const li=el("li","deduct");
+    li.append(el("span",null,t(DED_KEYS[d.key])+" ("+d.detail+")"),el("b",null,"−"+d.points));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+}
+function refreshDerived(){
+  state.local=state.comps.length?analyzeLocal(state.comps,state.deps,state.rootRef):null;
+  state.health=state.comps.length?healthScore(state.comps,state.local,state.embedded):null;
+}
+function renderAll(){
+  refreshDerived();renderKpis();renderCharts();renderHealth();renderTable();
+  renderQuality();renderDeps();renderRemediation();renderEmbedded();renderHistory();
+}
+function filteredComps(){
+  const terms=$("searchInput").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const f=$("filterSel").value,s=$("sortSel").value;
+  let list=state.comps.filter(c=>{
+    if(f==="vuln"&&c.status!=="vulnerable")return false;
+    if(f==="clean"&&c.status!=="clean")return false;
+    if(f==="unk"&&c.status!=="unchecked")return false;
+    if(f==="lic"&&!(c.licenseCat==="strong"||c.licenseCat==="unknown"))return false;
+    if(terms.length){
+      const hay=[c.name,c.version,c.purl,c.licenseExpr,c.ecosystem,c.supplier,c.type,c.scope,
+        c.licenseCat,licLabel(c.licenseCat),(c.licenseIds||[]).join(" "),
+        c.vulns.map(v=>v.id+" "+(v.aliases||[]).join(" ")).join(" ")]
+        .join(" ").toLowerCase();
+      if(!terms.every(term=>hay.includes(term)))return false;
+    }
+    return true;
+  });
+  const byName=(a,b)=>String(a.name).localeCompare(String(b.name));
+  if(s==="risk")list.sort((a,b)=>riskScore(b)-riskScore(a)||byName(a,b));
+  else if(s==="name")list.sort(byName);
+  else if(s==="eco")list.sort((a,b)=>String(a.ecosystem||"").localeCompare(String(b.ecosystem||""))||byName(a,b));
+  else if(s==="lic")list.sort((a,b)=>LIC_RANK[b.licenseCat]-LIC_RANK[a.licenseCat]||byName(a,b));
+  return list;
+}
+function renderTable(){
+  const head=$("compHead");head.textContent="";
+  ["thName","thEco","thLic","thStatus","thVulns"].forEach(k=>{
+    const th=el("th",null,t(k));th.scope="col";head.appendChild(th);});
+  const body=$("compBody");body.textContent="";
+  const list=filteredComps();
+  const shown=list.slice(0,TABLE_CAP);
+  $("tableCount").textContent=state.comps.length?
+    fmt(t("tableCount"),{n:list.length,a:shown.length}):"";
+  shown.forEach(c=>{
+    const tr=el("tr");
+    tr.tabIndex=0;
+    tr.setAttribute("aria-selected",state.selected===c?"true":"false");
+    tr.title=t("rowHint");
+    const nameTd=el("td");
+    const nm=el("div",null,c.name+(c.version?" @ "+c.version:""));nm.style.fontWeight="700";
+    nameTd.appendChild(nm);
+    if(c.purl)nameTd.appendChild(el("div","mono",c.purl));
+    tr.appendChild(nameTd);
+    tr.appendChild(el("td",null,c.ecosystem||"—"));
+    const licTd=el("td");licTd.appendChild(licBadge(c));
+    if(c.licenseExpr)licTd.appendChild(el("div","mono",c.licenseExpr));
+    tr.appendChild(licTd);
+    const stTd=el("td");stTd.appendChild(statusBadge(c));tr.appendChild(stTd);
+    const vTd=el("td");
+    if(c.vulns.length){
+      const b=maxBucket(c);
+      vTd.appendChild(el("span","badge "+badgeCls(b),sevLabel(b)));
+    }else vTd.textContent="—";
+    tr.appendChild(vTd);
+    const open=()=>{state.selected=c;renderTable();
+      const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("detailBox").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
+      const cb=$("detailBox").querySelector(".detail-close");if(cb)cb.focus();};
+    tr.addEventListener("click",open);
+    tr.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    body.appendChild(tr);
+  });
+  const empty=$("compEmpty");
+  if(!state.comps.length){empty.hidden=false;empty.textContent=t("noData");}
+  else if(!list.length){empty.hidden=false;empty.textContent=t("noMatch");}
+  else empty.hidden=true;
+  renderDetail(list);
+}
+function reasonText(c){
+  if(c.status==="clean")return t("reasonClean");
+  if(c.status==="vulnerable")return t("stVuln")+" ("+c.vulns.length+")";
+  return t({"no-purl":"reasonNoPurl","bad-purl":"reasonBadPurl","no-version":"reasonNoVersion",
+    "not-scanned":"reasonNotScanned","net-error":"reasonNet","truncated":"reasonTruncated"}
+    [c.statusReason]||"reasonNotScanned");
+}
+function renderDetail(list){
+  const box=$("detailBox");box.textContent="";
+  const c=state.selected;
+  if(!c||!state.comps.includes(c))return;
+  if(list&&!list.includes(c))return; /* hidden when filtered out */
+  const panel=el("div","panel detail");panel.style.margin="0";
+  const headRow=el("div","row");
+  headRow.appendChild(el("h2",null,t("detailTitle")+": "+c.name+(c.version?" @ "+c.version:"")));
+  const closeBtn=el("button","btn ghost small detail-close",t("closeDetail"));closeBtn.type="button";
+  closeBtn.style.marginInlineStart="auto";
+  closeBtn.addEventListener("click",()=>{state.selected=null;renderTable();});
+  headRow.appendChild(closeBtn);
+  panel.appendChild(headRow);
+  if(c.purl)panel.appendChild(el("div","mono",c.purl));
+  const kv=el("div","kv");
+  [[t("dVersion"),c.version],[t("dEco"),c.ecosystem],[t("dType"),c.type],[t("dScope"),c.scope],
+   [t("dSupplier"),c.supplier],[t("dLicense"),c.licenseExpr?c.licenseExpr+" ("+licLabel(c.licenseCat)+")":""],
+   [t("dHashes"),c.hashes.map(h=>h.alg+":"+h.content).join(" · ")],[t("dStatus"),reasonText(c)]
+  ].forEach(([k,v])=>{const d=el("div");d.append(el("div","k",k),el("div","val",v||t("dNone")));kv.appendChild(d);});
+  panel.appendChild(kv);
+  if(c.vulns.length){
+    const ul=el("ul","list");
+    c.vulns.slice().sort((a,b)=>SEV_ORDER[b.bucket]-SEV_ORDER[a.bucket]||
+      (b.score||-1)-(a.score||-1)).forEach(v=>{
+      const li=el("li");
+      const top=el("div","row");
+      if(v.id){
+        const a=el("a",null,v.id);
+        a.href="https://osv.dev/vulnerability/"+encodeURIComponent(v.id);
+        a.target="_blank";a.rel="noopener noreferrer";a.style.fontWeight="800";
+        a.setAttribute("aria-label",v.id+" ("+t("newTab")+")");
+        top.appendChild(a);
+      }
+      top.appendChild(el("span","badge "+badgeCls(v.bucket),
+        sevLabel(v.bucket)+(v.score!=null?" · CVSS "+v.score.toFixed(1):"")));
+      li.appendChild(top);
+      if(v.summary)li.appendChild(el("div",null,v.summary));
+      const meta=[];
+      if(v.aliases&&v.aliases.length)meta.push(v.aliases.join(", "));
+      if(v.vector)meta.push(v.vector);
+      if(v.fixed&&v.fixed.length)meta.push(t("fixedIn")+": "+v.fixed.join(", "));
+      if(meta.length)li.appendChild(el("div","mut mono",meta.join(" · ")));
+      if(v.detailFetched===false)li.appendChild(el("div","mut",t("detailMissing")));
+      if(v.fixedOther&&v.fixedOther.length)
+        li.appendChild(el("div","mut",fmt(t("fixedOther"),{v:v.fixedOther.join(", ")})));
+      if(v.vector&&/^CVSS:[24]\./.test(v.vector))
+        li.appendChild(el("div","mut",t("cvssNote")));
+      ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+  }
+  box.appendChild(panel);
+}
+function renderBarsInto(box,entries,max,colors){
+  const wrap=el("div","bars");
+  entries.forEach(([name,n],i)=>wrap.appendChild(barRow(name,n,max,colors&&colors[i])));
+  box.appendChild(wrap);
+}
+function renderQuality(){
+  const box=$("qualityBox");box.textContent="";
+  if(!state.local){box.appendChild(el("div","empty",t("noData")));return;}
+  const m=state.local.missing,n=state.comps.length;
+  const entries=[["qMissingPurl",m.purl],["qMissingVersion",m.version],["qMissingLicense",m.license],["qMissingHash",m.hash],["qMissingSupplier",m.supplier]];
+  renderBarsInto(box,entries.map(([k,v])=>[t(k),v]),n,
+    ["linear-gradient(90deg,#e11d48,#fb7185)","linear-gradient(90deg,#d97706,#fbbf24)","linear-gradient(90deg,#7c3aed,#a78bfa)","linear-gradient(90deg,#0891b2,#22d3ee)","linear-gradient(90deg,#059669,#34d399)"]);
+  const ul=el("ul","list");ul.style.marginTop="12px";
+  const li1=el("li");li1.append(el("strong",null,t("qComplete")+": "),
+    document.createTextNode(state.local.completeness+"%"));
+  ul.appendChild(li1);
+  if(state.local.dups.length){
+    const li=el("li");li.append(el("strong",null,t("qDups")+": "));
+    const shown=state.local.dups.slice(0,50);
+    li.appendChild(el("div","mono",shown.map(d=>d.purl+" ×"+d.n).join("\n")+
+      (state.local.dups.length>50?"\n"+fmt(t("moreNames"),{n:state.local.dups.length-50}):"")));
+    ul.appendChild(li);
+  }
+  box.appendChild(ul);
+}
+function renderDeps(){
+  const box=$("depBox");box.textContent="";
+  if(!state.comps.length){box.appendChild(el("div","empty",t("noData")));return;}
+  if(!state.local.hasDeps){box.appendChild(el("div","empty",t("depNone")));return;}
+  const groups=[[t("depRoot"),state.local.root],[t("depDirect"),state.local.direct],
+    [t("depTransitive"),state.local.transitive],[t("depOrphan"),state.local.orphans]];
+  renderBarsInto(box,groups.map(([k,g])=>[k,g.length]),state.comps.length,
+    ["linear-gradient(90deg,#059669,#34d399)","linear-gradient(90deg,#0891b2,#22d3ee)","linear-gradient(90deg,#7c3aed,#a78bfa)","linear-gradient(90deg,#d97706,#fbbf24)"]);
+  const ul=el("ul","list");ul.style.marginTop="12px";
+  groups.forEach(([label,g])=>{
+    if(!g.length)return;
+    const li=el("li");li.append(el("strong",null,label+" ("+g.length+"): "));
+    li.appendChild(el("span",null,g.slice(0,24).map(c=>c.name+(c.version?"@"+c.version:"")).join(lang==="ar"?"، ":", ")+
+      (g.length>24?" "+fmt(t("moreNames"),{n:g.length-24}):"")));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+}
+function remediationText(item){
+  const c=item.comp;
+  if(item.kind==="upgrade"){
+    const per=(item.fixedById||[]).map(f=>
+      f.id+" → "+(f.fixed.length?f.fixed.join(", "):
+        (f.detailFetched?t("remNoFix"):t("detailMissing")))).join("؛ ");
+    return t("remUpgrade")+" "+c.name+" "+(c.version||"?")+" — "+t("remPerVuln")+": "+per;
+  }
+  if(item.kind==="embedded"){
+    return t("remEmbedded")+": "+(item.embedded.id||"")+
+      (item.affectedNames&&item.affectedNames.length?
+        " — "+t("remAffects")+" "+item.affectedNames.join(lang==="ar"?"، ":", "):"")+
+      (item.embedded.summary?" — "+item.embedded.summary:"");
+  }
+  if(item.kind==="license")return t("remLicense")+": "+c.name+" — "+
+    (c.licenseExpr||licLabel(c.licenseCat))+" ("+licLabel(c.licenseCat)+")";
+  return c.name+": "+t("remUnchecked");
+}
+function renderRemediation(){
+  const box=$("remedBox");box.textContent="";
+  if(!state.comps.length){box.appendChild(el("div","empty",t("noData")));return;}
+  const items=remediation(state.comps,state.embedded);
+  if(!items.length){box.appendChild(el("div","empty",t("remNone")));return;}
+  box.appendChild(el("p","hint",fmt(t("showingOf"),{a:Math.min(60,items.length),b:items.length})));
+  const ul=el("ul","list");
+  items.slice(0,60).forEach((item,i)=>{
+    const li=el("li");
+    const top=el("div","row");
+    top.append(el("strong",null,"#"+(i+1)),
+      el("span","badge "+badgeCls(item.bucket),sevLabel(item.bucket)));
+    li.append(top,el("div",null,remediationText(item)));
+    if(item.comp.purl)li.appendChild(el("div","mut mono",item.comp.purl));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+}
+function renderEmbedded(){
+  const box=$("embeddedBox");box.textContent="";
+  if(!state.embedded.length){
+    box.appendChild(el("div","empty",state.comps.length?t("embNone"):t("noData")));return;}
+  const byRef=new Map(state.comps.filter(c=>c.ref).map(c=>[c.ref,c]));
+  box.appendChild(el("p","hint",
+    fmt(t("showingOf"),{a:Math.min(100,state.embedded.length),b:state.embedded.length})));
+  const ul=el("ul","list");
+  state.embedded.slice(0,100).forEach(v=>{
+    const li=el("li");
+    const top=el("div","row");
+    if(v.url&&/^https?:\/\//i.test(v.url)){
+      const a=el("a",null,v.id||v.url);a.href=v.url;a.target="_blank";
+      a.rel="noopener noreferrer";a.style.fontWeight="800";a.setAttribute("aria-label",(v.id||v.url)+" ("+t("newTab")+")");top.appendChild(a);
+    }else top.appendChild(el("strong",null,v.id||"—"));
+    top.appendChild(el("span","badge "+badgeCls(v.bucket),
+      sevLabel(v.bucket)+(v.score!=null?" · "+v.score:"")));
+    li.appendChild(top);
+    if(v.summary)li.appendChild(el("div",null,v.summary));
+    const meta=[];
+    if(v.vector)meta.push(v.vector);
+    if(v.method)meta.push(v.method);
+    if(meta.length)li.appendChild(el("div","mut mono",meta.join(" · ")));
+    if(v.affects.length)li.appendChild(el("div","mut",
+      t("remAffects")+": "+v.affects.map(r=>{
+        const c=byRef.get(r);return c?c.name+(c.version?"@"+c.version:""):r;
+      }).join(lang==="ar"?"، ":", ")));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+}
+/* history */
+const HIST_KEY="sbom-risk-history";
+function loadHistory(){
+  try{const h=JSON.parse(localStorage.getItem(HIST_KEY)||"[]");
+    return Array.isArray(h)?h.filter(e=>e&&typeof e==="object"):[];}
+  catch(e){return[];}
+}
+function saveHistorySummary(){
+  if(!state.comps.length||!state.health)return;
+  const entry={date:new Date().toISOString(),n:state.comps.length,
+    fmt:String(state.format||"").slice(0,60),
+    v:state.health.vulnComps,t:state.health.totalVulns,
+    u:state.health.unchecked,health:state.health.score,
+    sample:!!state.isSample,failed:!!state.lastScanFailed};
+  const h=loadHistory();
+  const last=h[0];
+  if(last&&["n","fmt","v","t","u","health","sample","failed"]
+      .every(k=>last[k]===entry[k]))return; /* no consecutive duplicates */
+  h.unshift(entry);
+  try{localStorage.setItem(HIST_KEY,JSON.stringify(h.slice(0,20)));}catch(e){}
+}
+function renderHistory(){
+  const box=$("historyBox");box.textContent="";
+  const h=loadHistory();
+  if(!h.length){box.appendChild(el("div","empty",t("histNone")));return;}
+  const ul=el("ul","list");
+  h.forEach(e=>{
+    const extra=(e.sample?t("histSample"):"")+(e.failed?t("histFailed"):"");
+    ul.appendChild(el("li",null,fmt(t("histLine"),{
+      date:new Date(e.date).toLocaleString(lang==="ar"?"ar-EG":"en-GB"),
+      n:e.n,v:e.v,t:e.t,u:e.u==null?"—":e.u,
+      h:e.health==null?"—":e.health,fmt:String(e.fmt||"").slice(0,60),extra})));
+  });
+  box.appendChild(ul);
+}
+/* exports */
+function download(name,content,type){
+  const blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportScopeComps(){
+  return $("expScope").value==="filtered"?filteredComps():state.comps;
+}
+function buildCsv(comps){
+  const rows=[["name","version","ecosystem","purl","license","license_category",
+    "supplier","type","scope","status","status_reason","sample","vuln_count",
+    "vuln_ids","max_severity","fixed_versions"]];
+  comps.forEach(c=>rows.push([c.name,c.version,c.ecosystem,c.purl,c.licenseExpr,
+    c.licenseCat,c.supplier,c.type,c.scope,c.status,c.statusReason,
+    state.isSample?"sample":"",c.vulns.length,
+    c.vulns.map(v=>v.id).join(";"),c.vulns.length?maxBucket(c):"",
+    [...new Set(c.vulns.flatMap(v=>v.fixed||[]))].join(";")]));
+  return "\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")+"\r\n";
+}
+function buildJson(comps){
+  const scoped=comps!==state.comps;
+  return JSON.stringify({generatedAt:new Date().toISOString(),format:state.format,
+    sample:!!state.isSample,scope:scoped?"filtered":"all",
+    credit:"Programmer Mortada / المبرمج مرتضى",
+    contact:{instagram:"https://instagram.com/hd34",phones:["+17633422732","+447576061496"]},
+    summary:{components:state.comps.length,exportedComponents:comps.length,
+      vulnerable:state.health.vulnComps,totalVulnOccurrences:state.health.totalVulns,
+      uniqueVulns:state.health.uniqueVulns,unchecked:state.health.unchecked,
+      embeddedCounted:state.health.embeddedCount,
+      health:state.health.score,completeness:state.local.completeness,
+      deductions:state.health.deductions,totalDeductions:state.health.totalDeductions},
+    dependencies:state.deps,
+    dependencyGroups:{root:state.local.root.map(c=>c.name),
+      direct:state.local.direct.map(c=>c.name),
+      transitive:state.local.transitive.map(c=>c.name),
+      unreachable:state.local.orphans.map(c=>c.name)},
+    embedded:state.embedded,
+    remediation:remediation(comps,state.embedded).map(item=>({
+      kind:item.kind,component:item.comp.name,bucket:item.bucket,
+      ids:item.ids,fixed:item.fixed||[],
+      fixedById:item.fixedById||[],text:remediationText(item)})),
+    components:comps.map(c=>({name:c.name,version:c.version,ecosystem:c.ecosystem,
+      purl:c.purl,scanPurl:c.scanPurl,license:c.licenseExpr,
+      licenseCategory:c.licenseCat,licenseIds:c.licenseIds,supplier:c.supplier,
+      type:c.type,scope:c.scope,hashes:c.hashes,status:c.status,
+      statusReason:c.statusReason,vulns:c.vulns}))},null,2);
+}
+function buildMarkdown(comps){
+  const scoped=comps!==state.comps;
+  const lines=[];
+  lines.push("# "+mdEscape(t("title"))+" — "+mdEscape(t("remedTitle")));
+  lines.push("");
+  lines.push((lang==="ar"?"المبرمج مرتضى / Programmer Mortada":
+    "Programmer Mortada / المبرمج مرتضى")+" · "+
+    new Date().toLocaleString(lang==="ar"?"ar-EG":"en-GB"));
+  if(state.isSample)lines.push("","> "+mdEscape(t("sampleBadge")));
+  lines.push("");
+  lines.push("- "+t("expScopeLabel")+": "+(scoped?t("scopeFiltered"):t("scopeAll"))+
+    " ("+comps.length+"/"+state.comps.length+")");
+  lines.push("- "+t("kComp")+": "+state.comps.length);
+  lines.push("- "+t("kVulnComp")+": "+state.health.vulnComps+" · "+
+    t("kVulns")+": "+state.health.totalVulns);
+  lines.push("- "+t("kHealth")+": "+state.health.score+"/100 · "+
+    t("kComplete")+": "+state.local.completeness+"%");
+  lines.push("");
+  const items=remediation(comps,state.embedded);
+  if(!items.length)lines.push(mdEscape(t("remNone")));
+  items.forEach((item,i)=>{
+    lines.push((i+1)+". ["+sevLabel(item.bucket)+"] "+mdEscape(remediationText(item)));
+    if(item.comp.purl)lines.push("   - "+mdCode(item.comp.purl));
+    item.ids.forEach(id=>{if(id)lines.push(
+      "   - https://osv.dev/vulnerability/"+encodeURIComponent(id));});
+  });
+  lines.push("");
+  lines.push("Instagram @hd34 (https://instagram.com/hd34) · +17633422732 · +447576061496");
+  return lines.join("\n");
+}
+const MAX_FILE=5*1024*1024;
+function clearResults(){
+  state.gen++;state.scanning=false;
+  state.comps=[];state.deps=[];state.rootRef="";state.embedded=[];
+  state.format="";state.selected=null;state.scanNotes=[];
+  state.isSample=false;state.badLines=0;state.skipped=0;state.lastScanFailed=false;
+  $("progressWrap").hidden=true;$("progressBar").style.width="0";
+  $("progressWrap").setAttribute("aria-valuenow","0");
+  renderAll();
+}
+function analyze(opts){
+  opts=opts||{};
+  const sbom=$("sbomText").value.trim();
+  const purls=$("purlText").value.trim();
+  const fail=(key)=>{
+    clearResults();showStatus("err",{key});addLog("logAnalyzeFail");};
+  if(!sbom&&!purls)return fail("errEmpty");
+  if(new Blob([sbom]).size>MAX_FILE)return fail("errBig");
+  if(new Blob([purls]).size>1024*1024)return fail("errTooMany");
+  let parsed=null;
+  try{
+    if(sbom)parsed=detectAndParse(sbom);
+  }catch(e){
+    return fail(e.code==="invalid-json"?"errJson":
+      e.code==="malformed"?"errMalformed":
+      e.code==="spdx3"?"errSpdx3":"errUnsupported");
+  }
+  let comps=[],deps=[],rootRef="",embedded=[],formats=[],badLines=0,skipped=0;
+  if(parsed){comps=comps.concat(parsed.components);deps=parsed.deps;
+    rootRef=parsed.rootRef;embedded=parsed.embedded;
+    skipped=(parsed.warnings&&parsed.warnings.skipped)||0;
+    formats.push(parsed.format+(parsed.specVersion?" "+parsed.specVersion:""));}
+  if(purls){const mp=parseManualPurls(purls);comps=comps.concat(mp.components);
+    badLines=mp.badLines.length;formats.push("purl-list");}
+  if(!comps.length)return fail("errNoComps");
+  if(comps.length>MAX_COMPS)return fail("errTooMany");
+  state.gen++;state.scanning=false;
+  state.comps=comps;state.deps=deps;state.rootRef=rootRef;state.embedded=embedded;
+  state.format=formats.join(" + ");state.selected=null;state.scanNotes=[];
+  state.isSample=!!opts.sample;state.badLines=badLines;state.skipped=skipped;
+  state.lastScanFailed=false;
+  $("progressWrap").hidden=true;
+  renderAll();
+  const parts=[{key:"okParsed",params:{n:comps.length,fmt:state.format}}];
+  if(state.isSample)parts.push({key:"sampleNote"});
+  if(badLines)parts.push({key:"warnBadLines",params:{n:badLines}});
+  if(skipped)parts.push({key:"warnSkipped",params:{n:skipped}});
+  showStatus(badLines||skipped?"warn":"ok",parts);
+  addLog("logParsed",{n:comps.length,fmt:state.format});
+  if($("autoScan").checked)scanOsv();
+  else{saveHistorySummary();renderHistory();}
+}
+async function fetchJson(url,opts,timeoutMs){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),timeoutMs||30000);
+  try{
+    const res=await fetch(url,Object.assign({},opts,{signal:ctrl.signal}));
+    let data=null;
+    try{data=await res.json();}catch(e){}
+    if(!res.ok){
+      const err=new Error("HTTP "+res.status);
+      if(data&&data.error)err.serverError=String(data.error);
+      throw err;
+    }
+    return data;
+  }finally{clearTimeout(timer);}
+}
+function setProgress(pct){
+  $("progressBar").style.width=pct+"%";
+  $("progressWrap").setAttribute("aria-valuenow",String(pct));
+}
+async function scanOsv(){
+  if(state.scanning||!state.comps.length)return;
+  const gen=state.gen;
+  const comps=state.comps;
+  const current=()=>gen===state.gen&&state.comps===comps;
+  state.scanNotes=[];state.lastScanFailed=false;
+  /* group components by clean, versioned scan purl (dedupe before OSV) */
+  const byPurl=new Map();
+  comps.forEach(c=>{
+    c.vulns=[];
+    if(!c.purl){c.status="unchecked";c.statusReason="no-purl";}
+    else if(!c.purlValid){c.status="unchecked";c.statusReason="bad-purl";}
+    else if(!c.scanPurl){c.status="unchecked";c.statusReason="no-version";}
+    else{
+      const key=purlKey(c.scanPurl);
+      if(!byPurl.has(key))byPurl.set(key,{purl:c.scanPurl,comps:[]});
+      byPurl.get(key).comps.push(c);
+    }
+  });
+  const targets=[...byPurl.values()];
+  if(!targets.length){renderAll();saveHistorySummary();renderHistory();return;}
+  state.scanning=true;
+  $("progressWrap").hidden=false;setProgress(0);
+  addLog("logScanStart",{n:targets.length});
+  const BATCH=100,CAP=200;
+  const batches=[];
+  for(let i=0;i<targets.length;i+=BATCH)batches.push(targets.slice(i,i+BATCH));
+  const idToComps=new Map();let anyFail=false,truncated=false;
+  for(let b=0;b<batches.length;b++){
+    if(!current())return;
+    setProgress(Math.round(b/batches.length*60));
+    showStatus("warn",{key:"scanning",params:{a:b+1,b:batches.length}});
+    try{
+      const data=await fetchJson("https://api.osv.dev/v1/querybatch",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({queries:batches[b].map(x=>({package:{purl:x.purl}}))})
+      },45000);
+      if(!current())return;
+      const results=data&&Array.isArray(data.results)?data.results:null;
+      batches[b].forEach((x,i)=>{
+        const entry=results?results[i]:undefined;
+        if(!entry||typeof entry!=="object"){
+          truncated=true;anyFail=true;
+          x.comps.forEach(c=>{c.status="unchecked";c.statusReason="truncated";c.vulns=[];});
+          return;
+        }
+        const ids=[...new Set((Array.isArray(entry.vulns)?entry.vulns:[])
+          .map(v=>v&&v.id?String(v.id):"").filter(Boolean))];
+        x.comps.forEach(c=>{
+          c.status=ids.length?"vulnerable":"clean";
+          c.statusReason=ids.length?"":"checked";
+          c.vulns=ids.map(id=>({id,summary:"",aliases:[],score:null,vector:"",
+            severityWord:"",bucket:"unknown",fixed:[],fixedOther:[],
+            detailFetched:false}));
+          ids.forEach(id=>{
+            if(!idToComps.has(id))idToComps.set(id,[]);
+            idToComps.get(id).push(c);});
+        });
+      });
+    }catch(e){
+      if(!current())return;
+      anyFail=true;
+      batches[b].forEach(x=>x.comps.forEach(c=>{
+        c.status="unchecked";c.statusReason="net-error";c.vulns=[];}));
+    }
+    renderAll();
+  }
+  setProgress(60);
+  const ids=[...idToComps.keys()];
+  const toFetch=ids.slice(0,CAP);
+  const notes=[];
+  if(ids.length>CAP)notes.push({key:"scanCap",params:{cap:CAP}});
+  if(truncated)notes.push({key:"scanTruncated"});
+  let done=0,detailFails=0;
+  async function worker(queue){
+    while(queue.length){
+      if(!current())return;
+      const id=queue.shift();
+      try{
+        const detail=await fetchJson(
+          "https://api.osv.dev/v1/vulns/"+encodeURIComponent(id),{},30000);
+        if(!current())return;
+        (idToComps.get(id)||[]).forEach(c=>{
+          const idx=c.vulns.findIndex(x=>x.id===id);
+          if(idx>=0)c.vulns[idx]=extractVuln(detail,c);
+        });
+      }catch(e){if(current())detailFails++;}
+      done++;
+      if(current()){
+        setProgress(60+Math.round(done/Math.max(toFetch.length,1)*40));
+        if(done%10===0||done===toFetch.length)renderAll();
+      }
+    }
+  }
+  const queue=toFetch.slice();
+  await Promise.all(Array.from({length:Math.min(6,queue.length||1)},()=>worker(queue)));
+  if(!current())return;
+  if(detailFails){notes.push({key:"scanDetailFail",params:{n:detailFails}});
+    addLog("logDetailFail",{n:detailFails});}
+  state.scanNotes=notes;
+  state.lastScanFailed=anyFail||detailFails>0;
+  state.scanning=false;
+  setProgress(100);
+  setTimeout(()=>{if(current()){$("progressWrap").hidden=true;setProgress(0);}},600);
+  renderAll();saveHistorySummary();renderHistory();
+  const h=state.health,unchecked=comps.filter(c=>c.status==="unchecked").length;
+  if(anyFail){
+    showStatus("err",[{key:"scanFail"}].concat(notes));
+    addLog("logScanErr");
+  }else{
+    showStatus("ok",[{key:"scanDone",
+      params:{v:h.vulnComps,t:h.totalVulns,u:unchecked}}].concat(notes));
+  }
+  addLog("logScanEnd",{v:h.vulnComps,t:h.totalVulns});
+}
+const SAMPLE={
+  bomFormat:"CycloneDX",specVersion:"1.5",version:1,
+  metadata:{component:{"bom-ref":"root-app",type:"application",name:"sample-shop-app",version:"1.0.0"}},
+  components:[
+    {"bom-ref":"c-lodash",type:"library",name:"lodash",version:"4.17.20",purl:"pkg:npm/lodash@4.17.20",scope:"required",supplier:{name:"OpenJS Foundation"},licenses:[{license:{id:"MIT"}}]},
+    {"bom-ref":"c-express",type:"library",name:"express",version:"4.16.0",purl:"pkg:npm/express@4.16.0",scope:"required",licenses:[{license:{id:"MIT"}}]},
+    {"bom-ref":"c-minimist",type:"library",name:"minimist",version:"1.2.5",purl:"pkg:npm/minimist@1.2.5",scope:"required",licenses:[{license:{id:"MIT"}}]},
+    {"bom-ref":"c-log4j",type:"library",group:"org.apache.logging.log4j",name:"log4j-core",version:"2.14.1",purl:"pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",scope:"required",supplier:{name:"Apache Software Foundation"},licenses:[{license:{id:"Apache-2.0"}}]},
+    {"bom-ref":"c-requests",type:"library",name:"requests",version:"2.19.0",purl:"pkg:pypi/requests@2.19.0",scope:"required",licenses:[{license:{id:"Apache-2.0"}}]},
+    {"bom-ref":"c-pyyaml",type:"library",name:"pyyaml",version:"5.3.1",purl:"pkg:pypi/pyyaml@5.3.1",scope:"optional",licenses:[{license:{id:"MIT"}}]},
+    {"bom-ref":"c-report",type:"library",name:"legacy-report-engine",version:"0.9.3",scope:"required",licenses:[{expression:"GPL-3.0-only"}]},
+    {"bom-ref":"c-media",type:"library",name:"media-codec-kit",version:"2.1.0",scope:"optional",licenses:[{expression:"LGPL-2.1-or-later OR MIT"}]},
+    {"bom-ref":"c-mystery",type:"library",name:"internal-utils",scope:"required"}
+  ],
+  dependencies:[
+    {ref:"root-app",dependsOn:["c-lodash","c-express","c-log4j","c-requests","c-report"]},
+    {ref:"c-express",dependsOn:["c-minimist"]},
+    {ref:"c-requests",dependsOn:["c-pyyaml"]}
+  ]
+};
+function loadSample(){
+  $("sbomText").value=JSON.stringify(SAMPLE,null,2);
+  $("purlText").value="";
+  addLog("logSample");
+  analyze({sample:true});
+}
+function fillSelect(id,pairs,fallback){
+  const s=$(id),v=s.value||fallback;s.textContent="";
+  pairs.forEach(([val,k])=>{const o=el("option",null,t(k));o.value=val;s.appendChild(o);});
+  s.value=[...s.options].some(o=>o.value===v)?v:fallback;
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.title=t("title")+" — "+(lang==="ar"?"المبرمج مرتضى":"Programmer Mortada");
+  const meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute("content",t("metaDesc"));
+  document.querySelectorAll("[data-i18n]").forEach(e=>{
+    e.textContent=t(e.getAttribute("data-i18n"));});
+  $("langBtn").textContent=lang==="ar"?"English":"العربية";
+  $("searchInput").placeholder=t("searchPh");
+  $("sabInput").placeholder=t("sabPh");
+  $("sabBtn").setAttribute("aria-label",t("sabOpen"));
+  $("sabBtn").dataset.label=lang==="ar"?"صابونة AI":"Sabouna AI";
+  $("sabClose").setAttribute("aria-label",t("sabClose"));
+  fillSelect("filterSel",[["all","fAll"],["vuln","fVuln"],["clean","fClean"],
+    ["unk","fUnk"],["lic","fLic"]],"all");
+  fillSelect("sortSel",[["risk","sRisk"],["name","sName"],["eco","sEco"],
+    ["lic","sLic"]],"risk");
+  fillSelect("expScope",[["all","expAll"],["filtered","expFiltered"]],"all");
+  document.querySelectorAll("#sabMsgs [data-i18n-key]").forEach(m=>{
+    m.textContent=t(m.getAttribute("data-i18n-key"));});
+  renderLog();renderStatus();renderAll();renderChips();
+}
+/* events */
+$("langBtn").addEventListener("click",()=>{
+  lang=lang==="ar"?"en":"ar";
+  try{localStorage.setItem("sbom-lang",lang);}catch(e){}
+  applyLang();});
+$("analyzeBtn").addEventListener("click",()=>analyze());
+$("scanBtn").addEventListener("click",()=>{
+  if(state.comps.length)scanOsv();
+  else showStatus("err",{key:"errEmpty"});});
+$("sampleBtn").addEventListener("click",loadSample);
+$("dashSampleBtn").addEventListener("click",loadSample);
+$("clearBtn").addEventListener("click",()=>{
+  $("sbomText").value="";$("purlText").value="";$("fileInfo").textContent="";
+  $("fileInput").value="";
+  clearResults();showStatus("",null);addLog("logClear");
+});
+$("uploadBtn").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  e.target.value=""; /* allow re-selecting the same file */
+  if(!file)return;
+  if(file.size>MAX_FILE){showStatus("err",{key:"errBig"});return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    $("sbomText").value=String(reader.result||"");
+    $("fileInfo").textContent=file.name+" ("+(file.size/1024).toFixed(1)+" KB)";
+    addLog("logFile",{name:file.name});
+    analyze();
+  };
+  reader.onerror=()=>showStatus("err",{key:"errFileRead"});
+  reader.readAsText(file);
+});
+let searchTimer=null;
+$("searchInput").addEventListener("input",()=>{
+  clearTimeout(searchTimer);searchTimer=setTimeout(renderTable,120);});
+["filterSel","sortSel"].forEach(id=>$(id).addEventListener("change",renderTable));
+function doExport(kind){
+  if(!state.comps.length)return showExportStatus("err","exportEmpty");
+  const comps=exportScopeComps();
+  const scope=$("expScope").value==="filtered"?"scopeFiltered":"scopeAll";
+  if(kind==="CSV")download("sbom-components.csv",buildCsv(comps),"text/csv;charset=utf-8");
+  else if(kind==="JSON")download("sbom-analysis.json",buildJson(comps),"application/json");
+  else download("sbom-remediation.md",buildMarkdown(comps),"text/markdown;charset=utf-8");
+  addLog("logExport",{kind});
+  showExportStatus("ok","exportDone",{scope:t(scope)});
+}
+$("expCsv").addEventListener("click",()=>doExport("CSV"));
+$("expJson").addEventListener("click",()=>doExport("JSON"));
+$("expMd").addEventListener("click",()=>doExport("Markdown"));
+$("copyMd").addEventListener("click",async()=>{
+  if(!state.comps.length)return showExportStatus("err","exportEmpty");
+  try{await navigator.clipboard.writeText(buildMarkdown(exportScopeComps()));
+    showExportStatus("ok","copied");addLog("logCopied");}
+  catch(e){showExportStatus("err","copyFail");}
+});
+$("clearHistory").addEventListener("click",()=>{
+  try{localStorage.removeItem(HIST_KEY);}catch(e){}
+  renderHistory();addLog("logHistClear");});
+/* ============ Sabouna AI ============ */
+const sabHistory=[];let sabGreeted=false;let sabChain=Promise.resolve();
+function sabMsg(text,cls,i18nKey){
+  const box=$("sabMsgs");const m=el("div","msg "+cls,text);
+  if(i18nKey)m.setAttribute("data-i18n-key",i18nKey);
+  box.appendChild(m);box.scrollTop=box.scrollHeight;return m;
+}
+function renderChips(){
+  const box=$("sabChips");box.textContent="";
+  (I18N[lang].chips||[]).forEach(q=>{
+    const b=el("button","chip",q);b.type="button";
+    b.addEventListener("click",()=>askSabouna(q));
+    box.appendChild(b);
+  });
+}
+function summaryText(){
+  if(!state.comps.length)return lang==="ar"?"لا يوجد تحليل بعد — الصق SBOM أو حمّل المثال ثم اسألني عن النتائج.":"No analysis yet — paste an SBOM or load the sample, then ask me about the results.";
+  const h=state.health,l=state.local;
+  const unchecked=state.comps.filter(c=>c.status==="unchecked").length;
+  const sample=state.isSample?(lang==="ar"?" (بيانات عينة)":" (sample data)"):"";
+  return lang==="ar"
+    ?"حلّلت "+state.comps.length+" مكوّناً ("+state.format+")"+sample+". المصاب: "+h.vulnComps+"، وقوعات الثغرات: "+h.totalVulns+" (حرجة "+h.buckets.critical+"، عالية "+h.buckets.high+"، غير مصنفة "+h.buckets.unknown+"). تراخيص قوية: "+l.lic.strong+"، مجهولة: "+l.lic.unknown+". اكتمال البيانات "+l.completeness+"% ودرجة الصحة "+h.score+"/100. غير مفحوص: "+unchecked+" (ليس نظيفاً بالضرورة)."
+    :"I analyzed "+state.comps.length+" components ("+state.format+")"+sample+". Vulnerable: "+h.vulnComps+", vulnerability occurrences: "+h.totalVulns+" (critical "+h.buckets.critical+", high "+h.buckets.high+", unclassified "+h.buckets.unknown+"). Strong copyleft: "+l.lic.strong+", unknown licenses: "+l.lic.unknown+". Completeness "+l.completeness+"%, health "+h.score+"/100. Unchecked: "+unchecked+" (not necessarily clean).";
+}
+function riskiestText(){
+  if(!state.comps.length)return lang==="ar"
+    ?"لا يوجد تحليل بعد — حلّل SBOM أولاً ثم اسألني عن أخطر مكوّن."
+    :"No analysis yet — analyze an SBOM first, then ask me about the riskiest component.";
+  const vuln=state.comps.filter(c=>c.vulns.length);
+  if(!vuln.length){
+    const unchecked=state.comps.filter(c=>c.status==="unchecked").length;
+    return lang==="ar"
+      ?"لا مكونات مصابة ضمن ما فُحص فعلاً"+(unchecked?"، لكن "+unchecked+" مكوّناً غير مفحوص فلا أستطيع الجزم بسلامته.":".")
+      :"No vulnerable components within what was actually checked"+(unchecked?", but "+unchecked+" components are unchecked, so I cannot call them safe.":".");
+  }
+  const top=vuln.slice().sort((a,b)=>riskScore(b)-riskScore(a))[0];
+  const ids=top.vulns.slice().sort((a,b)=>SEV_ORDER[b.bucket]-SEV_ORDER[a.bucket])
+    .map(v=>v.id+(v.score!=null?" (CVSS "+v.score.toFixed(1)+")":"")).join(lang==="ar"?"، ":", ");
+  const fixed=[...new Set(top.vulns.flatMap(v=>v.fixed||[]))];
+  const missing=top.vulns.some(v=>v.detailFetched===false);
+  return lang==="ar"
+    ?"أخطر مكوّن: "+top.name+" "+(top.version||"")+" — "+top.vulns.length+" ثغرة ("+sevLabel(maxBucket(top))+"): "+ids+(fixed.length?". إصدارات الإصلاح (لكل ثغرة في خطة الإصلاح): "+fixed.join("، "):missing?". تفاصيل بعض الثغرات غير مجلوبة بعد فإصدار الإصلاح غير معروف.":". لا إصدار إصلاح معلن بعد.")
+    :"Riskiest component: "+top.name+" "+(top.version||"")+" — "+top.vulns.length+" vulnerabilities ("+sevLabel(maxBucket(top))+"): "+ids+(fixed.length?". Fixed versions (per advisory in the remediation plan): "+fixed.join(", "):missing?". Some details were not fetched yet, so fixed versions are unknown.":". No fixed version published yet.");
+}
+function localAnswer(q){
+  const s=q.toLowerCase();
+  const has=(...ws)=>ws.some(w=>s.includes(w));
+  if(has("شنو يعني sbom","شنو هو sbom","شنو sbom","what is an sbom","what is sbom","ما هو sbom","ما معنى sbom"))
+    return lang==="ar"
+      ?"SBOM يعني قائمة مكونات البرمجيات: جرد بكل مكتبة ومكوّن في مشروعك مع إصداره وترخيصه وبصمته، بصيغ مثل CycloneDX أو SPDX. بهذه القائمة تستطيع فحص الثغرات والتراخيص دفعة واحدة بدل مكوّن مكوّن."
+      :"An SBOM (Software Bill of Materials) is an inventory of every library/component in your project with its version, license and hash, in formats like CycloneDX or SPDX. It lets you check vulnerabilities and licenses all at once.";
+  if(has("شنو يعني purl","شنو هو purl","شنو purl","what is a purl","what is purl","ما هو purl","ما معنى purl"))
+    return lang==="ar"
+      ?"purl عنوان موحّد للمكوّن بصيغة pkg:النظام/الاسم@الإصدار، مثل pkg:npm/lodash@4.17.20. هذا الاستوديو يرسل purls النظيفة فقط إلى OSV.dev لفحص الثغرات، ولا يرسل SBOM كاملاً."
+      :"A purl is a standard component address: pkg:ecosystem/name@version, e.g. pkg:npm/lodash@4.17.20. This studio sends only clean purls to OSV.dev for vulnerability checks, never the full SBOM.";
+  if(has("ما هذا المشروع","شنو هذا المشروع","شنو هذا الاستوديو","what is this project","what is this studio","about this project","about this studio","عن هذا المشروع"))
+    return lang==="ar"
+      ?"هذا «استوديو مخاطر SBOM والتراخيص» من المبرمج مرتضى: يحلّل SBOM بصيغ CycloneDX وSPDX 2.x JSON أو قائمة purls، يفحص الثغرات حياً عبر OSV.dev (تُرسَل purls النظيفة فقط)، يصنّف التراخيص، يقيس جودة البيانات ورسم التبعيات، ويعطي درجة صحة شفافة وخطة إصلاح مرتبة مع تصدير CSV/JSON/Markdown."
+      :"This is the SBOM Risk & License Studio by Programmer Mortada: it parses CycloneDX / SPDX 2.x JSON SBOMs or purl lists, checks vulnerabilities live via OSV.dev (only clean purls are sent), classifies licenses, measures data quality and the dependency graph, and produces a transparent health score plus a prioritized remediation plan with CSV/JSON/Markdown export.";
+  if(has("كيف أستخدم","كيف استخدم","شلون أستخدم","شلون استخدم","how do i use","how to use","طريقة الاستخدام"))
+    return lang==="ar"
+      ?"١) الصق SBOM (CycloneDX/SPDX 2.x JSON) أو ارفع ملفاً، أو أدخل purls سطراً لكل مكوّن. ٢) اضغط «تحليل» وفعّل فحص OSV التلقائي. ٣) راجع لوحة التحكم والجدول واضغط أي مكوّن لتفاصيله. ٤) اتبع خطة الإصلاح وصدّرها. جرّب «تحميل مثال تجريبي» لترى كل شيء يعمل فوراً."
+      :"1) Paste an SBOM (CycloneDX / SPDX 2.x JSON) or upload a file, or enter purls one per line. 2) Press Analyze with auto OSV check on. 3) Review the dashboard and table; click any component for details. 4) Follow and export the remediation plan. Try “Load sample” to see it work instantly.";
+  if(has("لخّص نتائج","لخص نتائج","ملخص نتائج","لخّص لي","summarize my results","summary of my results","my results summary"))
+    return summaryText();
+  if(has("أخطر مكوّن","اخطر مكوّن","riskiest component","most dangerous component","أهم ثغرة"))
+    return riskiestText();
+  if(has("درجة الصحة","health score","اشرح الخصم","explain the deductions"))
+    return lang==="ar"
+      ?"درجة الصحة تبدأ من 100 وتُخصم منها بنود معلنة في لوحة التحكم: ثغرات حرجة/عالية/متوسطة/منخفضة/غير مصنفة (بسقوف، وتشمل المضمّنة في SBOM دون ازدواج)، تراخيص قوية ومجهولة وضعيفة، بيانات مفقودة، purls مكررة، ومكونات غير مفحوصة. إن تجاوز مجموع الخصومات 100 قُصّت الدرجة عند 0. "+(state.health?"درجتك الحالية "+state.health.score+"/100 بخصومات: "+(state.health.deductions.map(d=>t(DED_KEYS[d.key])+" −"+d.points).join("، ")||"لا شيء")+".":"حلّل SBOM أولاً لأحسبها لك.")
+      :"The health score starts at 100 with declared deductions on the dashboard: critical/high/medium/low/unclassified vulnerabilities (capped, including SBOM-embedded without double-counting), strong/unknown/weak licenses, missing data, duplicate purls, and unchecked components. If deductions exceed 100 the score is floored at 0. "+(state.health?"Your current score is "+state.health.score+"/100 with deductions: "+(state.health.deductions.map(d=>t(DED_KEYS[d.key])+" −"+d.points).join(", ")||"none")+".":"Analyze an SBOM first and I'll compute it.");
+  if(has("فئات التراخيص","معنى التراخيص","license categories","what do license","copyleft","كوبي‌لفت","شنو يعني ترخيص"))
+    return lang==="ar"
+      ?"فئات التراخيص: متساهل (MIT/Apache/BSD — استخدام واسع)، كوبي‌لفت ضعيف (LGPL/MPL/EPL — التزامات على مستوى المكتبة/الملف)، كوبي‌لفت قوي (GPL/AGPL — قد يفرض فتح مصدر العمل المشتق)، مجهول (يحتاج مراجعة بشرية). أفكّك تعبيرات SPDX: AND تأخذ الأشد، وOR تأخذ الأخف لأنك تستطيع الاختيار، وWITH تعتمد الترخيص الأساسي. "+(state.local?"حالياً: قوي "+state.local.lic.strong+"، مجهول "+state.local.lic.unknown+"، ضعيف "+state.local.lic.weak+"، متساهل "+state.local.lic.permissive+".":"")
+      :"License categories: permissive (MIT/Apache/BSD — broad use), weak copyleft (LGPL/MPL/EPL — library/file-level obligations), strong copyleft (GPL/AGPL — may force open-sourcing derivatives), unknown (needs human review). I parse SPDX expressions: AND takes the strictest, OR the lightest (you may choose), WITH uses the base license. "+(state.local?"Currently: strong "+state.local.lic.strong+", unknown "+state.local.lic.unknown+", weak "+state.local.lic.weak+", permissive "+state.local.lic.permissive+".":"");
+  if(has("شنو يعني نظيف","ما معنى نظيف","what does clean mean","معنى غير مفحوص","what does unchecked mean","شلون يفحص osv","how does the osv check"))
+    return lang==="ar"
+      ?"الفحص يرسل purls النظيفة (بلا qualifiers) فقط إلى OSV.dev، ولا يُرسَل SBOM كاملاً. «نظيف» تعني فُحص فعلياً ولا ثغرات معروفة لهذا الإصدار؛ «غير مفحوص» تعني تعذّر الفحص (لا purl صالح بإصدار، أو رد ناقص، أو فشل شبكة) ولا تعني الأمان أبداً."
+      :"The check sends only clean purls (no qualifiers) to OSV.dev; the full SBOM is never sent. “Clean” means actually checked with no known vulnerabilities for that version; “unchecked” means the check could not run (no valid versioned purl, truncated response, or network failure) and never means safe.";
+  if(has("من صنع","منو صنع","منو سواك","منو سوّاك","من طور","who made","who built","who created you"))
+    return lang==="ar"
+      ?"صنعني وطوّر هذا المشروع المبرمج مرتضى (Programmer Mortada)، وأنا صابونة AI مساعدته داخل المشروع."
+      :"I and this project were made by Programmer Mortada (المبرمج مرتضى); I'm Sabouna AI, his assistant inside the project.";
+  if(has("اسمك","your name","من أنت","من انت","منو انت","منو أنت","who are you"))
+    return lang==="ar"?"أنا صابونة AI 🧼":"I'm Sabouna AI 🧼";
+  return null;
+}
+function askSabouna(q){
+  q=String(q||"").trim();if(!q)return Promise.resolve();
+  sabChain=sabChain.then(()=>askSabounaInner(q)).catch(()=>{});
+  return sabChain;
+}
+async function askSabounaInner(q){
+  sabMsg(q,"me");
+  const local=localAnswer(q);
+  if(local){sabMsg(local,"bot");return;} /* local data answers never enter sent history */
+  const think=sabMsg(t("sabThink"),"bot think","sabThink");
+  try{
+    const data=await fetchJson("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:q,project:"sbom-risk-license-studio",
+        lang:lang,history:sabHistory.slice(-10)})
+    },45000);
+    think.remove();
+    if(data&&data.reply){
+      sabMsg(String(data.reply),"bot");
+      sabHistory.push({role:"user",content:q},
+        {role:"assistant",content:String(data.reply)});
+      while(sabHistory.length>20)sabHistory.shift();
+    }else if(data&&data.error)sabMsg(String(data.error),"bot");
+    else sabMsg(t("sabDown"),"bot","sabDown");
+  }catch(e){
+    think.remove();
+    if(e&&e.serverError)sabMsg(e.serverError,"bot");
+    else sabMsg(t("sabDown"),"bot","sabDown");
+  }
+}
+function setSabOpen(open){
+  const p=$("sabPanel");
+  p.hidden=!open;
+  $("sabBtn").setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    if(!sabGreeted){sabGreeted=true;sabMsg(t("sabHello"),"bot","sabHello");}
+    $("sabInput").focus();
+  }else $("sabBtn").focus();
+}
+$("sabBtn").addEventListener("click",()=>setSabOpen($("sabPanel").hidden));
+$("sabClose").addEventListener("click",()=>setSabOpen(false));
+$("sabPanel").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){e.preventDefault();setSabOpen(false);return;}
+  if(e.key!=="Tab")return;
+  const focusables=[...$("sabPanel").querySelectorAll(
+    "button,input,[tabindex]")].filter(x=>!x.disabled&&x.offsetParent!==null);
+  if(!focusables.length)return;
+  const first=focusables[0],last=focusables[focusables.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+$("sabForm").addEventListener("submit",e=>{
+  e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";askSabouna(v);
+});
+/* eyes follow pointer/touch (respecting reduced motion) */
+(function(){
+  const pupils=document.querySelectorAll("#sabBtn .pupil");
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let raf=0,lastX=0,lastY=0;
+  function move(){
+    raf=0;
+    if(reduce.matches)return;
+    const r=$("sabBtn").getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const ang=Math.atan2(lastY-cy,lastX-cx);
+    const d=Math.min(3.2,Math.hypot(lastX-cx,lastY-cy)/60);
+    pupils.forEach(p=>{p.style.transform=
+      "translate("+(Math.cos(ang)*d)+"px,"+(Math.sin(ang)*d)+"px)";});
+  }
+  function queue(x,y){lastX=x;lastY=y;if(!raf)raf=requestAnimationFrame(move);}
+  document.addEventListener("pointermove",e=>queue(e.clientX,e.clientY),{passive:true});
+  document.addEventListener("pointerdown",e=>queue(e.clientX,e.clientY),{passive:true});
+  document.addEventListener("touchmove",e=>{
+    if(e.touches[0])queue(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  document.addEventListener("touchstart",e=>{
+    if(e.touches[0])queue(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+})();
+/* init */
+addLog("logReady");
+applyLang();
+</script>
+</body>
+</html>
