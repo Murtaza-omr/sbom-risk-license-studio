@@ -1,6 +1,6 @@
 # استوديو مخاطر SBOM والتراخيص | SBOM Risk & License Studio
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
 
 🔗 المعاينة / Preview: https://murtaza-omr.github.io/sbom-risk-license-studio/
 
@@ -62,4 +62,4 @@ A real defensive cybersecurity tool that runs entirely in your browser to analyz
 - Phone: [+17633422732](tel:+17633422732)
 - Phone: [+447576061496](tel:+447576061496)
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>استوديو مخاطر SBOM والتراخيص | SBOM Risk &amp; License Studio — المبرمج مرتضى</title>
-<meta name="description" content="Real SBOM analysis in your browser: CycloneDX and SPDX parsing, live OSV.dev vulnerability checks by purl, SPDX license classification, dependency and quality analysis, transparent health score and remediation plan. By Programmer Mortada.">
+<title>استوديو مخاطر SBOM والتراخيص | SBOM Risk &amp; License Studio — المطور مرتضى</title>
+<meta name="description" content="Real SBOM analysis in your browser: CycloneDX and SPDX parsing, live OSV.dev vulnerability checks by purl, SPDX license classification, dependency and quality analysis, transparent health score and remediation plan. By Developer Mortada.">
 <style>
 :root{--bg:#050a16;--bg2:#0a1428;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(148,197,255,.18);--txt:#eef4ff;--mut:#9db4d4;--acc:#22d3ee;--acc2:#a78bfa;--grn:#34d399;--amb:#fbbf24;--red:#fb7185;--org:#fb923c;--radius:18px;--shadow:0 18px 50px rgba(0,0,0,.45)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -837,7 +837,7 @@ if(typeof module!=="undefined"&&module.exports){
 "use strict";
 /* ============ UI ============ */
 const I18N={
-ar:{title:"استوديو مخاطر SBOM والتراخيص",subtitle:"حلّل قائمة مكونات البرمجيات (SBOM) بصيغ CycloneDX وSPDX، وافحص الثغرات حياً عبر OSV.dev، وصنّف التراخيص، واحصل على درجة صحة شفافة وخطة إصلاح مرتبة.",credit:"المبرمج مرتضى / Programmer Mortada",contact:"للتواصل",
+ar:{title:"استوديو مخاطر SBOM والتراخيص",subtitle:"حلّل قائمة مكونات البرمجيات (SBOM) بصيغ CycloneDX وSPDX، وافحص الثغرات حياً عبر OSV.dev، وصنّف التراخيص، واحصل على درجة صحة شفافة وخطة إصلاح مرتبة.",credit:"المطور مرتضى / Developer Mortada",contact:"للتواصل",
 dashTitle:"لوحة التحكم",dashHint:"مؤشرات حقيقية محسوبة من تحليلك الحالي — تتحدث فوراً مع كل تغيير. ابدأ بلصق SBOM أو جرّب المثال.",
 ecoChart:"المكونات حسب النظام البيئي",licChart:"المكونات حسب فئة الترخيص",sevChart:"الثغرات حسب الخطورة",
 healthTitle:"درجة الصحة والخصومات",logTitle:"سجل الأحداث (آخر 60)",
@@ -918,11 +918,11 @@ logAnalyzeFail:"فشل التحليل — مُسحت النتائج القديم
 remEmbedded:"ثغرة مضمّنة في SBOM",remAffects:"تؤثر في",remPerVuln:"الإصلاح لكل ثغرة",
 depRoot:"الجذر",moreNames:"+{n} أخرى",
 exportDone:"تم التصدير ({scope}).",scopeAll:"كل المكونات",scopeFiltered:"المفلترة فقط",
-metaDesc:"حلّل SBOM بصيغ CycloneDX وSPDX 2.x JSON في متصفحك، وافحص الثغرات حياً عبر OSV.dev بعناوين purl، وصنّف التراخيص، واحصل على درجة صحة شفافة وخطة إصلاح. المبرمج مرتضى.",
+metaDesc:"حلّل SBOM بصيغ CycloneDX وSPDX 2.x JSON في متصفحك، وافحص الثغرات حياً عبر OSV.dev بعناوين purl، وصنّف التراخيص، واحصل على درجة صحة شفافة وخطة إصلاح. المطور مرتضى.",
 sabOpen:"فتح مساعد صابونة AI",sabClose:"إغلاق مساعد صابونة AI",newTab:"يفتح في تبويب جديد",
 chips:["ما هذا المشروع؟","كيف أستخدمه؟","لخّص نتائجي","ما أخطر مكوّن؟","اشرح درجة الصحة","ماذا تعني فئات التراخيص؟"]
 },
-en:{title:"SBOM Risk & License Studio",subtitle:"Analyze a Software Bill of Materials (CycloneDX & SPDX), check vulnerabilities live via OSV.dev, classify licenses, and get a transparent health score with a prioritized remediation plan.",credit:"Programmer Mortada / المبرمج مرتضى",contact:"Contact",
+en:{title:"SBOM Risk & License Studio",subtitle:"Analyze a Software Bill of Materials (CycloneDX & SPDX), check vulnerabilities live via OSV.dev, classify licenses, and get a transparent health score with a prioritized remediation plan.",credit:"Developer Mortada / المطور مرتضى",contact:"Contact",
 dashTitle:"Dashboard",dashHint:"Real indicators computed from your current analysis — updated instantly on every change. Paste an SBOM or load the sample to begin.",
 ecoChart:"Components by ecosystem",licChart:"Components by license category",sevChart:"Vulnerabilities by severity",
 healthTitle:"Health score & deductions",logTitle:"Event log (latest 60)",
@@ -1003,7 +1003,7 @@ logAnalyzeFail:"Analysis failed — stale results cleared",logHistClear:"Analysi
 remEmbedded:"SBOM-embedded vulnerability",remAffects:"affects",remPerVuln:"Fixed per advisory",
 depRoot:"Root",moreNames:"+{n} more",
 exportDone:"Exported ({scope}).",scopeAll:"all components",scopeFiltered:"filtered only",
-metaDesc:"Analyze CycloneDX and SPDX 2.x JSON SBOMs in your browser, check vulnerabilities live via OSV.dev by purl, classify licenses, and get a transparent health score and remediation plan. By Programmer Mortada.",
+metaDesc:"Analyze CycloneDX and SPDX 2.x JSON SBOMs in your browser, check vulnerabilities live via OSV.dev by purl, classify licenses, and get a transparent health score and remediation plan. By Developer Mortada.",
 sabOpen:"Open Sabouna AI assistant",sabClose:"Close Sabouna AI assistant",newTab:"opens in a new tab",
 chips:["What is this project?","How do I use it?","Summarize my results","What's the riskiest component?","Explain the health score","What do license categories mean?"]
 }};
@@ -1484,7 +1484,7 @@ function buildJson(comps){
   const scoped=comps!==state.comps;
   return JSON.stringify({generatedAt:new Date().toISOString(),format:state.format,
     sample:!!state.isSample,scope:scoped?"filtered":"all",
-    credit:"Programmer Mortada / المبرمج مرتضى",
+    credit:"Developer Mortada / المطور مرتضى",
     contact:{instagram:"https://instagram.com/hd34",phones:["+17633422732","+447576061496"]},
     summary:{components:state.comps.length,exportedComponents:comps.length,
       vulnerable:state.health.vulnComps,totalVulnOccurrences:state.health.totalVulns,
@@ -1513,8 +1513,8 @@ function buildMarkdown(comps){
   const lines=[];
   lines.push("# "+mdEscape(t("title"))+" — "+mdEscape(t("remedTitle")));
   lines.push("");
-  lines.push((lang==="ar"?"المبرمج مرتضى / Programmer Mortada":
-    "Programmer Mortada / المبرمج مرتضى")+" · "+
+  lines.push((lang==="ar"?"المطور مرتضى / Developer Mortada":
+    "Developer Mortada / المطور مرتضى")+" · "+
     new Date().toLocaleString(lang==="ar"?"ar-EG":"en-GB"));
   if(state.isSample)lines.push("","> "+mdEscape(t("sampleBadge")));
   lines.push("");
@@ -1758,7 +1758,7 @@ function fillSelect(id,pairs,fallback){
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.title=t("title")+" — "+(lang==="ar"?"المبرمج مرتضى":"Programmer Mortada");
+  document.title=t("title")+" — "+(lang==="ar"?"المطور مرتضى":"Developer Mortada");
   const meta=document.querySelector('meta[name="description"]');
   if(meta)meta.setAttribute("content",t("metaDesc"));
   document.querySelectorAll("[data-i18n]").forEach(e=>{
@@ -1893,8 +1893,8 @@ function localAnswer(q){
       :"A purl is a standard component address: pkg:ecosystem/name@version, e.g. pkg:npm/lodash@4.17.20. This studio sends only clean purls to OSV.dev for vulnerability checks, never the full SBOM.";
   if(has("ما هذا المشروع","شنو هذا المشروع","شنو هذا الاستوديو","what is this project","what is this studio","about this project","about this studio","عن هذا المشروع"))
     return lang==="ar"
-      ?"هذا «استوديو مخاطر SBOM والتراخيص» من المبرمج مرتضى: يحلّل SBOM بصيغ CycloneDX وSPDX 2.x JSON أو قائمة purls، يفحص الثغرات حياً عبر OSV.dev (تُرسَل purls النظيفة فقط)، يصنّف التراخيص، يقيس جودة البيانات ورسم التبعيات، ويعطي درجة صحة شفافة وخطة إصلاح مرتبة مع تصدير CSV/JSON/Markdown."
-      :"This is the SBOM Risk & License Studio by Programmer Mortada: it parses CycloneDX / SPDX 2.x JSON SBOMs or purl lists, checks vulnerabilities live via OSV.dev (only clean purls are sent), classifies licenses, measures data quality and the dependency graph, and produces a transparent health score plus a prioritized remediation plan with CSV/JSON/Markdown export.";
+      ?"هذا «استوديو مخاطر SBOM والتراخيص» من المطور مرتضى: يحلّل SBOM بصيغ CycloneDX وSPDX 2.x JSON أو قائمة purls، يفحص الثغرات حياً عبر OSV.dev (تُرسَل purls النظيفة فقط)، يصنّف التراخيص، يقيس جودة البيانات ورسم التبعيات، ويعطي درجة صحة شفافة وخطة إصلاح مرتبة مع تصدير CSV/JSON/Markdown."
+      :"This is the SBOM Risk & License Studio by Developer Mortada: it parses CycloneDX / SPDX 2.x JSON SBOMs or purl lists, checks vulnerabilities live via OSV.dev (only clean purls are sent), classifies licenses, measures data quality and the dependency graph, and produces a transparent health score plus a prioritized remediation plan with CSV/JSON/Markdown export.";
   if(has("كيف أستخدم","كيف استخدم","شلون أستخدم","شلون استخدم","how do i use","how to use","طريقة الاستخدام"))
     return lang==="ar"
       ?"١) الصق SBOM (CycloneDX/SPDX 2.x JSON) أو ارفع ملفاً، أو أدخل purls سطراً لكل مكوّن. ٢) اضغط «تحليل» وفعّل فحص OSV التلقائي. ٣) راجع لوحة التحكم والجدول واضغط أي مكوّن لتفاصيله. ٤) اتبع خطة الإصلاح وصدّرها. جرّب «تحميل مثال تجريبي» لترى كل شيء يعمل فوراً."
@@ -1917,8 +1917,8 @@ function localAnswer(q){
       :"The check sends only clean purls (no qualifiers) to OSV.dev; the full SBOM is never sent. “Clean” means actually checked with no known vulnerabilities for that version; “unchecked” means the check could not run (no valid versioned purl, truncated response, or network failure) and never means safe.";
   if(has("من صنع","منو صنع","منو سواك","منو سوّاك","من طور","who made","who built","who created you"))
     return lang==="ar"
-      ?"صنعني وطوّر هذا المشروع المبرمج مرتضى (Programmer Mortada)، وأنا صابونة AI مساعدته داخل المشروع."
-      :"I and this project were made by Programmer Mortada (المبرمج مرتضى); I'm Sabouna AI, his assistant inside the project.";
+      ?"صنعني وطوّر هذا المشروع المطور مرتضى (Developer Mortada)، وأنا صابونة AI مساعدته داخل المشروع."
+      :"I and this project were made by Developer Mortada (المطور مرتضى); I'm Sabouna AI, his assistant inside the project.";
   if(has("اسمك","your name","من أنت","من انت","منو انت","منو أنت","who are you"))
     return lang==="ar"?"أنا صابونة AI 🧼":"I'm Sabouna AI 🧼";
   return null;
